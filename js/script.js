@@ -118,6 +118,57 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
+  /* ---------- Hero: profile.json types itself out, then keeps cycling a value ---------- */
+  const termBody = document.querySelector('.hero-visual .term-body');
+  if (termBody && !prefersReducedMotion) {
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const dyn = { c: 'c-s', t: '"opportunities"' };
+    const segs = [
+      { c: 'c-p', t: '{' }, { c: '', t: '\n  ' },
+      { c: 'c-k', t: '"name"' }, { c: '', t: ': ' }, { c: 'c-s', t: '"Sahana Sriram"' }, { c: '', t: ',\n  ' },
+      { c: 'c-k', t: '"school"' }, { c: '', t: ': ' }, { c: 'c-s', t: '"Singapore Polytechnic"' }, { c: '', t: ',\n  ' },
+      { c: 'c-k', t: '"course"' }, { c: '', t: ': ' }, { c: 'c-s', t: '"Dip. in IT"' }, { c: '', t: ',\n  ' },
+      { c: 'c-k', t: '"focus"' }, { c: '', t: ': [' }, { c: 'c-s', t: '"UI/UX"' }, { c: '', t: ', ' }, { c: 'c-s', t: '"Full-stack"' }, { c: '', t: '],\n  ' },
+      { c: 'c-k', t: '"open_to"' }, { c: '', t: ': ' }, dyn, { c: '', t: '\n' }, { c: 'c-p', t: '}' }
+    ];
+    const total = segs.reduce((n, s) => n + s.t.length, 0);
+    const draw = (limit) => {
+      let left = limit, out = '';
+      for (const s of segs) {
+        if (left <= 0) break;
+        const t = s.t.slice(0, left); left -= t.length;
+        out += s.c ? '<span class="' + s.c + '">' + esc(t) + '</span>' : esc(t);
+      }
+      termBody.innerHTML = out + '<span class="caret" aria-hidden="true"></span>';
+    };
+    termBody.style.minHeight = termBody.offsetHeight + 'px'; // keep the card from jumping while it types
+    const words = ['opportunities', 'internships', 'collaborations', 'new ideas'];
+    let w = 0, n = 0;
+    const type = () => {
+      n++; draw(n);
+      if (n < total) return setTimeout(type, segs.length && termBody.textContent.slice(-1) === '\n' ? 140 : 22);
+      setTimeout(cycle, 2600);
+    };
+    const cycle = () => {
+      let cur = words[w];
+      const erase = () => {
+        cur = cur.slice(0, -1); dyn.t = '"' + cur + '"'; draw(Infinity);
+        if (cur.length) return setTimeout(erase, 35);
+        w = (w + 1) % words.length;
+        const next = words[w]; let k = 0;
+        const write = () => {
+          k++; cur = next.slice(0, k); dyn.t = '"' + cur + '"'; draw(Infinity);
+          if (k < next.length) return setTimeout(write, 70);
+          setTimeout(cycle, 2600);
+        };
+        setTimeout(write, 200);
+      };
+      erase();
+    };
+    draw(0);
+    setTimeout(type, 500);
+  }
+
   /* ---------- Experience timeline: line draws down and lights each job ---------- */
   const tl = document.getElementById('timeline');
   if (tl) {
@@ -160,8 +211,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       ['home-mobile','Home Page: Mobile Layout','Web design','Mobile home page design with profile, skill cards and project cards'],
       ['studio-art','Studio Art','Web design','Soft green web layout for an art studio with a framed portrait'],
       ['gallery-mobile','Gallery Page: Mobile Layout','Web design','Mobile gallery page design with a photo grid'],
-      ['filmstrip-banner','Filmstrip Banner','Layout','Curved film strip with five photos'],
-      ['fireworks','Fireworks','Illustration','Fireworks in purple, orange and red']
+      ['filmstrip-banner','Filmstrip Banner','Layout','Curved film strip with five photos']
     ];
     const screen = document.getElementById('lapScreen');
     const slides = Array.from(screen.querySelectorAll('.slide'));

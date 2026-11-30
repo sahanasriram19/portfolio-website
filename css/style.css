@@ -858,3 +858,16 @@ button.k{cursor:pointer;transition:transform .08s,box-shadow .08s,background .2s
   .hero-photos .p1{width:176px;height:176px;}
   .hero-photos .p2{width:150px;height:150px;margin:46px 0 0 -26px;}
 }
+
+/* hero photos: a little bigger, scale with the screen */
+.hero-photos .p1{width:clamp(190px,21vw,280px);height:auto;aspect-ratio:1/1;}
+.hero-photos .p2{width:clamp(170px,18.7vw,250px);height:auto;aspect-ratio:1/1;margin:clamp(40px,4.7vw,64px) 0 0 -34px;}
+.term-body .caret{width:7px;height:1em;margin-left:1px;vertical-align:-0.14em;}
+@media (max-width:900px){
+  .hero-photos .p1{width:min(260px,44vw);}
+  .hero-photos .p2{width:min(232px,39vw);}
+}
+@media (max-width:560px){
+  .hero-photos .p1{width:min(200px,50vw);}
+  .hero-photos .p2{width:min(172px,44vw);margin:40px 0 0 -26px;}
+}
