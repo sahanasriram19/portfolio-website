@@ -224,9 +224,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (prefersReducedMotion) { playBtn.textContent = 'play'; playBtn.setAttribute('aria-pressed', 'false'); }
     lap.addEventListener('mouseenter', () => { hovering = true; restart(); });
     lap.addEventListener('mouseleave', () => { hovering = false; restart(); });
-    lap.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') { go(idx - 1); restart(); e.preventDefault(); }
-      if (e.key === 'ArrowRight') { go(idx + 1); restart(); e.preventDefault(); }
+    // physical arrow keys work while the pointer is over the laptop or it has focus
+    const flash = (el) => { el.classList.add('pressed'); setTimeout(() => el.classList.remove('pressed'), 140); };
+    const lb = document.getElementById('lightbox');
+    document.addEventListener('keydown', (e) => {
+      if (lb && !lb.hidden) return;
+      if (!hovering && !lap.contains(document.activeElement)) return;
+      if (e.target.closest && e.target.closest('input, textarea')) return;
+      if (e.key === 'ArrowLeft') { go(idx - 1); restart(); flash(document.getElementById('lapPrev')); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { go(idx + 1); restart(); flash(document.getElementById('lapNext')); e.preventDefault(); }
+      else if (e.key === ' ' && e.target === lap) { playBtn.click(); flash(playBtn); e.preventDefault(); }
     });
     // swipe on touch screens
     let sx = null;
@@ -323,7 +330,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const GAP = 12;
     const layout = () => {
       const W = mosaic.clientWidth;
-      const target = W < 560 ? 170 : W < 900 ? 230 : 300;
+      const target = W < 560 ? 190 : W < 900 ? 240 : 300;
       const items = Array.from(mosaic.querySelectorAll('.design-item')).filter(i => !i.hidden);
       let row = [], sum = 0;
       const flush = (h) => {

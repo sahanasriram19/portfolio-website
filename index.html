@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sahana Sriram</title>
+<title>Sahana Sriram | IT Student, UI/UX and Full-stack</title>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="description" content="Sahana Sriram: Year 2 IT student at Singapore Polytechnic specialising in UI/UX design, building full-stack web applications. Also a Carnatic vocalist and violinist.">
@@ -368,18 +368,36 @@
             <span class="zoom-hint mono">click to enlarge</span>
           </button>
         </div>
-        <div class="laptop-base"><span></span></div>
+        <div class="laptop-deck">
+          <span class="deck-notch"></span>
+          <div class="kb" role="group" aria-label="Laptop keyboard. The left and right arrow keys change the design, the space bar plays or pauses.">
+          <div class="kb-row frow" aria-hidden="true"><i class="k" style="flex:1.4">esc</i><i class="k">F1</i><i class="k">F2</i><i class="k">F3</i><i class="k">F4</i><i class="k">F5</i><i class="k">F6</i><i class="k">F7</i><i class="k">F8</i><i class="k">F9</i><i class="k">F10</i><i class="k">F11</i><i class="k">F12</i><i class="k" style="flex:1">&#9211;</i></div>
+          <div class="kb-row " aria-hidden="true"><i class="k">`</i><i class="k">1</i><i class="k">2</i><i class="k">3</i><i class="k">4</i><i class="k">5</i><i class="k">6</i><i class="k">7</i><i class="k">8</i><i class="k">9</i><i class="k">0</i><i class="k">-</i><i class="k">=</i><i class="k" style="flex:1.7">del</i></div>
+          <div class="kb-row " aria-hidden="true"><i class="k" style="flex:1.6">tab</i><i class="k">q</i><i class="k">w</i><i class="k">e</i><i class="k">r</i><i class="k">t</i><i class="k">y</i><i class="k">u</i><i class="k">i</i><i class="k">o</i><i class="k">p</i><i class="k">[</i><i class="k">]</i><i class="k">\</i><i class="k" style="flex:1.1"></i></div>
+          <div class="kb-row " aria-hidden="true"><i class="k" style="flex:1.9">caps</i><i class="k">a</i><i class="k">s</i><i class="k">d</i><i class="k">f</i><i class="k">g</i><i class="k">h</i><i class="k">j</i><i class="k">k</i><i class="k">l</i><i class="k">;</i><i class="k">'</i><i class="k" style="flex:2">return</i></div>
+          <div class="kb-row " aria-hidden="true"><i class="k" style="flex:2.4">shift</i><i class="k">z</i><i class="k">x</i><i class="k">c</i><i class="k">v</i><i class="k">b</i><i class="k">n</i><i class="k">m</i><i class="k">,</i><i class="k">.</i><i class="k">/</i><i class="k" style="flex:2.6">shift</i></div>
+          <div class="kb-row bottom">
+            <i class="k" aria-hidden="true" style="flex:1">fn</i><i class="k" aria-hidden="true" style="flex:1">ctrl</i><i class="k" aria-hidden="true" style="flex:1">opt</i><i class="k" aria-hidden="true" style="flex:1.3">cmd</i>
+            <button type="button" class="k k-fn k-space" id="lapPlay" aria-pressed="true" aria-label="Play or pause the slideshow">pause</button>
+            <i class="k" aria-hidden="true" style="flex:1.3">cmd</i><i class="k" aria-hidden="true" style="flex:1">opt</i>
+            <div class="arrows">
+              <button type="button" class="k k-fn" id="lapPrev" aria-label="Previous design">&#9664;</button>
+              <div class="ud" aria-hidden="true"><i class="k">&#9650;</i><i class="k">&#9660;</i></div>
+              <button type="button" class="k k-fn" id="lapNext" aria-label="Next design">&#9654;</button>
+            </div>
+          </div>
+          </div>
+          <div class="trackpad" aria-hidden="true"></div>
+        </div>
       </div>
 
       <div class="lap-controls">
-        <button type="button" class="lap-btn" id="lapPrev" aria-label="Previous design">&#8249;</button>
         <div class="lap-meta">
           <div class="lap-title" id="lapTitle" aria-live="polite">&nbsp;</div>
           <div class="lap-sub mono"><span id="lapCat"></span> · <span id="lapCount"></span></div>
         </div>
-        <button type="button" class="lap-btn" id="lapNext" aria-label="Next design">&#8250;</button>
-        <button type="button" class="lap-play mono" id="lapPlay" aria-pressed="true">pause</button>
       </div>
+      <p class="lap-hint mono">tap the &#9664; &#9654; arrow keys on the keyboard to change design</p>
       <div class="lap-dots" id="lapDots" role="tablist" aria-label="Choose a design"></div>
     </div>
     <noscript><p class="section-sub">Turn on JavaScript to flip through the designs here, or <a href="designs.html" style="color:var(--purple-soft)">open the full gallery</a>.</p></noscript>
