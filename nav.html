@@ -11,8 +11,22 @@
         <a href="index.html" data-sec="home">Home</a>
         <a href="index.html#about" data-sec="about">About</a>
         <a href="index.html#experience" data-sec="experience">Experience</a>
-        <a href="index.html#projects" data-sec="projects" data-page="work.html">Projects</a>
-        <a href="index.html#designs" data-sec="designs" data-page="designs.html">Designs</a>
+        <div class="has-drop">
+          <a href="index.html#projects" data-sec="projects" data-page="work.html">Projects</a>
+          <button type="button" class="drop-toggle" aria-label="Projects menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="drop-menu">
+            <a href="index.html#projects">Featured projects<small>on the home page</small></a>
+            <a href="work.html" data-drop-page="work.html">All projects<small>separate page</small></a>
+          </div>
+        </div>
+        <div class="has-drop">
+          <a href="index.html#designs" data-sec="designs" data-page="designs.html">Designs</a>
+          <button type="button" class="drop-toggle" aria-label="Designs menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="drop-menu">
+            <a href="index.html#designs">Designs on a laptop<small>on the home page</small></a>
+            <a href="designs.html" data-drop-page="designs.html">All designs<small>separate page</small></a>
+          </div>
+        </div>
         <a href="index.html#contact" data-sec="contact" data-page="contact.html">Contact</a>
       </div>
       <div class="nav-social">

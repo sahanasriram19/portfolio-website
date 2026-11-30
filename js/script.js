@@ -36,6 +36,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
+  /* ---------- Nav dropdowns (tap to open on touch devices) ---------- */
+  const drops = Array.from(document.querySelectorAll('.has-drop'));
+  drops.forEach(d => {
+    const t = d.querySelector('.drop-toggle');
+    t.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = !d.classList.contains('open');
+      drops.forEach(x => { x.classList.remove('open'); x.querySelector('.drop-toggle').setAttribute('aria-expanded', 'false'); });
+      d.classList.toggle('open', open);
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  const closeDrops = () => drops.forEach(x => { x.classList.remove('open'); x.querySelector('.drop-toggle').setAttribute('aria-expanded', 'false'); });
+  document.addEventListener('click', closeDrops);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrops(); });
+
   /* ---------- Nav: page links, in-page jumps and scroll-spy ---------- */
   const navAnchors = Array.from(document.querySelectorAll('.navlinks a'));
   const currentFile = document.body.dataset.parent || window.location.pathname.split('/').pop() || 'index.html';
@@ -45,6 +61,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (!onHome) {
     // other pages: highlight the section this page belongs to
     navAnchors.forEach(a => { if (a.dataset.page === currentFile) a.classList.add('active'); });
+    document.querySelectorAll('.drop-menu a[data-drop-page="' + currentFile + '"]').forEach(a => a.classList.add('active'));
   } else {
     const jumpTo = (id, push) => {
       const target = id ? document.getElementById(id) : document.getElementById('home');
