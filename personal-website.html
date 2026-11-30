@@ -20,7 +20,7 @@
     <div>
       <a href="work.html" class="cs-back">&larr; All projects</a>
       <h1>Personal Website</h1>
-      <p class="cs-lede">My own portfolio. I designed it in Photoshop first and then built it in HTML, CSS and JavaScript. It is still a work in progress.</p>
+      <p class="cs-lede">My own portfolio. I designed it in Photoshop first, built it in HTML, CSS and JavaScript, and have since redesigned it as a single page with a developer feel. It is still a work in progress.</p>
       <ul class="cs-facts"><li><span>Type</span>Personal project</li><li><span>Design</span>Adobe Photoshop</li><li><span>Built with</span>HTML, CSS, JavaScript</li><li><span>Status</span>In progress</li></ul>
       <div class="btn-row">
         <a href="https://sahanasriram.vercel.app" target="_blank" rel="noopener" class="btn btn-primary">Live demo &#8599;</a>
@@ -28,7 +28,7 @@
       </div>
     </div>
     <div class="cs-hero-visual">
-      <img src="images/personal-1.jpg" width="1377" height="789" alt="Photoshop mockup of the home page">
+      <img src="images/personal-3.jpg" width="1600" height="719" alt="The current home page: name, typing role line, a profile.json window and a photo">
     </div>
   </div>
 </header>
@@ -36,14 +36,14 @@
 <section class="cs-section reveal">
   <div class="wrap">
     <h2>From mockup to site</h2>
-    <div class="cs-steps"><div><h3>Mockup</h3><p>The layout, colours and card style were all designed in Photoshop.</p></div><div><h3>Design choices</h3><p>Colour, type and component styles were settled before any code.</p></div><div><h3>Build</h3><p>Home, Projects, Music, Gallery and Contact pages, responsive.</p></div><div><h3>Keep editing</h3><p>New projects and fixes keep getting added.</p></div></div>
+    <div class="cs-steps"><div><h3>Mockup</h3><p>The layout, colours and card style were all designed in Photoshop.</p></div><div><h3>Design choices</h3><p>Colour, type and component styles were settled before any code.</p></div><div><h3>Build</h3><p>The first version followed the mockup closely, with separate pages.</p></div><div><h3>Redesign</h3><p>Now one home page with About, Experience, Projects, Designs and Contact, plus extra pages for projects, designs and contact.</p></div></div>
   </div>
 </section>
 
 <section class="cs-section reveal">
   <div class="wrap cs-split">
     <h2>What is in it</h2>
-    <div class="cs-list"><div class="cs-item"><h3>The Photoshop design</h3><p>The first screenshot below is my original mockup.</p></div><div class="cs-item"><h3>The built site</h3><p>The second screenshot is the site as it is now.</p></div><div class="cs-item"><h3>Everything in one place</h3><p>Projects, client work, design and music live on one site.</p></div><div class="cs-item"><h3>Status</h3><p>Not finished. I am still updating it.</p></div></div>
+    <div class="cs-list"><div class="cs-item"><h3>The Photoshop design</h3><p>The first screenshot below is my original mockup.</p></div><div class="cs-item"><h3>Previous layout</h3><p>The second screenshot is the first built version of the site.</p></div><div class="cs-item"><h3>Current layout</h3><p>The third screenshot is the redesign: a coding-style home page with a typing role line and a profile.json card. It also has a skills section, an experience timeline that draws as you scroll, and a laptop that flips through my Photoshop designs.</p></div><div class="cs-item"><h3>Everything in one place</h3><p>Projects, work experience, design and contact all sit on one page, so the whole site can be navigated from the home page.</p></div><div class="cs-item"><h3>Status</h3><p>Not finished. I am still updating it.</p></div></div>
   </div>
   <div class="wrap">
     <p class="cs-closing">Designing it first meant the colours, type and cards were decided before I wrote any code.</p>
@@ -63,10 +63,17 @@
       </figure>
 
       <figure class="cs-board">
-        <button type="button" class="cs-board-btn" data-lightbox="images/personal-2.jpg" data-caption="The built site" aria-label="Open screenshot: The built site">
-          <img src="images/personal-2.jpg" width="1600" height="957" loading="lazy" alt="The built home page">
+        <button type="button" class="cs-board-btn" data-lightbox="images/personal-2.jpg" data-caption="Previous layout" aria-label="Open screenshot: Previous layout">
+          <img src="images/personal-2.jpg" width="1600" height="957" loading="lazy" alt="The first built version of the home page">
         </button>
-        <figcaption><strong>The built site.</strong> The same page in HTML, CSS and JavaScript.</figcaption>
+        <figcaption><strong>Previous layout.</strong> The first built version, following the mockup.</figcaption>
+      </figure>
+
+      <figure class="cs-board">
+        <button type="button" class="cs-board-btn" data-lightbox="images/personal-3.jpg" data-caption="Current layout" aria-label="Open screenshot: Current layout">
+          <img src="images/personal-3.jpg" width="1600" height="719" loading="lazy" alt="The current home page: name, typing role line, a profile.json window and a photo">
+        </button>
+        <figcaption><strong>Current layout.</strong> The redesigned one-page home.</figcaption>
       </figure>
     </div>
     <div class="btn-row cs-end">
@@ -78,6 +85,8 @@
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
   <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+  <button type="button" class="lightbox-nav prev" aria-label="Previous screenshot">&#8249;</button>
+  <button type="button" class="lightbox-nav next" aria-label="Next screenshot">&#8250;</button>
   <div class="lightbox-stage"><img id="lightboxImg" alt=""></div>
   <p class="lightbox-caption" id="lightboxCap"></p>
 </div>
