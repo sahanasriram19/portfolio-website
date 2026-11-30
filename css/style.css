@@ -820,3 +820,27 @@ button.k{cursor:pointer;transition:transform .08s,box-shadow .08s,background .2s
   .hero-stats dd{font-size:0.7rem;}
   .hero-typed{font-size:1rem;}
 }
+
+/* laptop deck: attached to the lid and tilted back in perspective */
+.laptop{margin-bottom:-6px;}
+.laptop-deck{width:100%;margin:0;padding:14px 7% 16px;transform-origin:50% 0;transform:perspective(1500px) rotateX(36deg);border-radius:0 0 24px 24px;background:linear-gradient(180deg,#44476f 0,#2b2d52 5%,#1c1d38 55%,#121328 100%);box-shadow:0 1px 0 rgba(255,255,255,0.16) inset,0 40px 50px -12px rgba(0,0,0,0.6);margin-bottom:-58px;}
+.laptop-deck::before{content:'';position:absolute;left:0;right:0;top:-2px;height:6px;background:linear-gradient(180deg,#0b0c19,#20223f);}
+.kb{gap:6px;padding:10px;}
+.kb-row{height:31px;gap:6px;}
+.kb-row.frow{height:18px;}
+.kb-row.bottom{height:42px;}
+.trackpad{width:36%;height:62px;margin-top:14px;}
+.lap-controls{margin-top:34px;}
+#designs{overflow-x:clip;}
+@media (max-width:760px){
+  .laptop-deck{padding:10px 5% 12px;transform:perspective(1300px) rotateX(34deg);border-radius:0 0 14px 14px;margin-bottom:-26px;}
+  .kb{gap:3px;padding:5px;}
+  .kb-row{height:18px;gap:3px;}
+  .kb-row.frow{height:11px;}
+  .kb-row.bottom{height:46px;}
+  .trackpad{height:34px;margin-top:8px;}
+  .lap-controls{margin-top:26px;}
+}
+.laptop-deck{box-shadow:0 1px 0 rgba(255,255,255,0.16) inset,0 18px 22px -16px rgba(0,0,0,0.55);border-bottom:2px solid #0a0b17;}
+.lap-controls{margin-top:52px;}
+@media (max-width:760px){.lap-controls{margin-top:36px;}}
