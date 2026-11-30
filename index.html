@@ -3,90 +3,182 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sahana Sriram</title>
+<title>Sahana Sriram | IT Student, UI/UX and Full-stack</title>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="description" content="Sahana Sriram — IT student at Singapore Polytechnic building full-stack web applications, and a Carnatic classical vocalist and violinist.">
+<meta name="description" content="Sahana Sriram: Year 2 IT student at Singapore Polytechnic specialising in UI/UX design, building full-stack web applications. Also a Carnatic vocalist and violinist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="home">
 
 <div id="navbar-placeholder"></div>
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="hero-eyebrow">Hello, I'm</div>
+<!-- ================= HOME ================= -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid2">
+    <div class="hero-text">
+      <div class="mono hero-kicker">&lt;hello world /&gt;</div>
       <h1>Sahana<span class="grad-text"> Sriram</span></h1>
-      <div class="hero-role"><span class="a">IT Student, </span><span class="b">Singapore Polytechnic</span></div>
-      <p class="desc">Passionate about software development, building meaningful digital experiences, and solving problems through technology. Outside of IT, I enjoy travelling and performing Carnatic vocal and violin.</p>
+      <div class="hero-typed mono" aria-live="off"><span class="prompt">$</span> <span id="typed">full-stack developer</span><span class="caret" aria-hidden="true"></span></div>
+      <p class="desc">Year 2 Diploma in Information Technology student at Singapore Polytechnic, specialising in UI/UX design. I build full-stack web applications, work with APIs and databases, and design interfaces around the people using them.</p>
       <div class="btn-row">
-        <a href="work.html" class="btn btn-primary">View Projects →</a>
+        <a href="index.html#projects" class="btn btn-primary" data-jump>View projects &rarr;</a>
+        <a href="index.html#contact" class="btn btn-ghost" data-jump>Contact me</a>
       </div>
+      <dl class="hero-stats">
+        <div><dt class="mono">06</dt><dd>projects built</dd></div>
+        <div><dt class="mono">01</dt><dd>UI/UX internship</dd></div>
+        <div><dt class="mono">12+</dt><dd>years of Carnatic music</dd></div>
+      </dl>
     </div>
 
-    <div class="hero-photo-wrap">
-      <svg class="hero-bg-deco" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
-        <g stroke="#8B5CF6" stroke-width="1" opacity="0.35" fill="none">
-          <path d="M40 380 L40 300 L80 300 L80 340 L120 340 L120 260 L160 260 L160 380 Z"/>
-          <path d="M280 380 L280 200 L300 200 L300 180 L320 180 L320 200 L340 200 L340 380 Z"/>
-          <circle cx="430" cy="330" r="55"/>
-          <line x1="430" y1="275" x2="430" y2="385"/>
-          <line x1="375" y1="330" x2="485" y2="330"/>
-          <line x1="392" y1="291" x2="468" y2="369"/>
-          <line x1="468" y1="291" x2="392" y2="369"/>
-        </g>
-        <g fill="#3B82F6" opacity="0.5">
-          <circle cx="60" cy="60" r="2.5"/>
-          <circle cx="130" cy="30" r="2"/>
-          <circle cx="410" cy="70" r="2.5"/>
-          <circle cx="460" cy="150" r="2"/>
-          <circle cx="20" cy="200" r="2"/>
-          <circle cx="470" cy="420" r="2"/>
-          <circle cx="200" cy="450" r="2.5"/>
-        </g>
-        <text x="15" y="120" fill="#8B5CF6" font-family="monospace" font-size="11" opacity="0.4">function build() {</text>
-        <text x="30" y="140" fill="#3B82F6" font-family="monospace" font-size="11" opacity="0.4">code + music = me</text>
-        <text x="15" y="160" fill="#8B5CF6" font-family="monospace" font-size="11" opacity="0.4">}</text>
-      </svg>
+    <div class="hero-visual">
       <div class="hero-photo-ring">
-        <div class="ring-inner">
-          <img src="images/profile.jpg" alt="Sahana Sriram performing Carnatic vocal music">
-        </div>
+        <div class="ring-inner"><img src="images/profile.jpg" alt="Sahana Sriram performing Carnatic vocal music"></div>
       </div>
-    </div>
-
-    <div class="info-cards">
-      <div class="info-card">
-        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-        <div><h3>Developer</h3><p>Building full-stack web applications through creative problem solving.</p></div>
-      </div>
-      <div class="info-card">
-        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
-        <div><h3>Traveller</h3><p>Exploring new places, cultures, and experiences around the world.</p></div>
-      </div>
-      <div class="info-card">
-        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
-        <div><h3>Carnatic Music</h3><p>12+ years of Carnatic vocal and violin training and performance.</p></div>
-      </div>
-      <div class="info-card">
-        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-        <div><h3>Continuous Learner</h3><p>Always exploring new technologies, frameworks, and creative ideas.</p></div>
+      <div class="term" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i><span class="mono">profile.json</span></div>
+<pre class="mono term-body"><span class="c-p">{</span>
+  <span class="c-k">"name"</span>: <span class="c-s">"Sahana Sriram"</span>,
+  <span class="c-k">"school"</span>: <span class="c-s">"Singapore Polytechnic"</span>,
+  <span class="c-k">"course"</span>: <span class="c-s">"Dip. in IT"</span>,
+  <span class="c-k">"focus"</span>: [<span class="c-s">"UI/UX"</span>, <span class="c-s">"Full-stack"</span>],
+  <span class="c-k">"open_to"</span>: <span class="c-s">"opportunities"</span>
+<span class="c-p">}</span></pre>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section reveal alt-bg">
+<!-- ================= ABOUT ================= -->
+<section class="section reveal" id="about">
+  <div class="wrap">
+    <div class="sec-title">
+      <span class="mono sec-kicker">// 01 · about</span>
+      <h2>A bit about <span class="grad-text">me</span></h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-main">
+        <p class="about-lede">I'm a Year 2 Diploma in Information Technology student at Singapore Polytechnic, specialising in UI/UX design. I've worked on full-stack web development, API integrations, database systems and user-centred interfaces.</p>
+        <p>I've completed a UI/UX internship, built independent applications and interactive visualisations, and made a commissioned website for a music school. Outside of IT, I've trained in Carnatic vocal and violin for over 12 years, and I love to travel.</p>
+
+        <h3 class="mini-head mono">education</h3>
+        <ul class="edu">
+          <li><span class="edu-when mono">2025 – 2028</span><div><b>Singapore Polytechnic</b><span>Diploma in Information Technology, UI/UX Design specialisation (expected 2028)</span></div></li>
+          <li><span class="edu-when mono">2024</span><div><b>CHIJ St. Theresa's Convent</b><span>GCE O-Level</span></div></li>
+        </ul>
+      </div>
+
+      <div class="about-side">
+        <div class="term skills-term">
+          <div class="term-bar"><i></i><i></i><i></i><span class="mono">skills.config</span></div>
+          <div class="skills-body">
+            <div class="skill-group"><h4 class="mono">frontend &amp; design</h4><div class="chips"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Bootstrap 5</span><span>Responsive UI</span><span>HTML5 Canvas</span><span>Figma</span><span>Photoshop</span></div></div>
+            <div class="skill-group"><h4 class="mono">backend &amp; data</h4><div class="chips"><span>Node.js</span><span>Express</span><span>REST APIs</span><span>MySQL</span><span>PostgreSQL</span><span>Prisma ORM</span><span>SQL</span></div></div>
+            <div class="skill-group"><h4 class="mono">security &amp; tools</h4><div class="chips"><span>JWT / sessions</span><span>bcrypt</span><span>Git &amp; GitHub</span><span>Postman</span><span>pgAdmin</span><span>MySQL Workbench</span><span>Power BI</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-grid">
+      <div class="cert-card">
+        <h3 class="mini-head mono">certifications</h3>
+        <ul>
+          <li><b>Mission X 2026</b> <span>Certificate of Completion, Youth Corps Singapore (10 Sep 2026)</span></li>
+          <li><b>SQL</b> <span>Introduction to SQL, Intermediate SQL, Exploratory Data Analysis in SQL</span></li>
+          <li><b>Understanding Prompt Engineering</b></li>
+        </ul>
+      </div>
+      <div class="cert-card">
+        <h3 class="mini-head mono">achievements</h3>
+        <ul>
+          <li><b>12+ years</b> <span>of Carnatic vocal and violin training</span></li>
+          <li><b>Multiple competition awards</b></li>
+          <li><b>National Arts Council finalist</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="section reveal alt-bg exp-section" id="experience">
+  <div class="wrap">
+    <div class="sec-title">
+      <span class="mono sec-kicker">// 02 · experience</span>
+      <h2>Where I've <span class="grad-text">worked</span></h2>
+      <p class="section-sub">Scroll down and the line connects each role.</p>
+    </div>
+
+    <ol class="timeline" id="timeline">
+      <li class="tl-line" aria-hidden="true"><span class="tl-fill"></span></li>
+
+      <li class="tl-item side-l">
+        <span class="tl-node" aria-hidden="true"></span>
+        <div class="tl-when mono">Feb – Apr 2025<small>3 months</small></div>
+        <article class="tl-card">
+          <h3>Retail Assistant</h3>
+          <div class="tl-org">FairPrice Group</div>
+          <ul>
+            <li>Supported customer enquiries and self-checkout.</li>
+            <li>Replenished groceries and performed product quality checks.</li>
+          </ul>
+        </article>
+      </li>
+
+      <li class="tl-item side-r">
+        <span class="tl-node" aria-hidden="true"></span>
+        <div class="tl-when mono">Sep – Nov 2025<small>3 months</small></div>
+        <article class="tl-card">
+          <h3>Cashier / Retail Assistant</h3>
+          <div class="tl-org">UNIQLO</div>
+          <ul>
+            <li>Assisted customers with payments and purchases.</li>
+            <li>Replenished, organised and quality-checked merchandise.</li>
+          </ul>
+        </article>
+      </li>
+
+      <li class="tl-item side-l">
+        <span class="tl-node" aria-hidden="true"></span>
+        <div class="tl-when mono">Sep – Oct 2026<small>2 months</small></div>
+        <article class="tl-card tl-featured">
+          <h3>UI/UX Design Intern</h3>
+          <div class="tl-org">Optimum Solutions</div>
+          <ul>
+            <li>Assisted with refinements to the user interface and overall user experience of the PULSE AI platform.</li>
+            <li>Helped design exhibition booth materials and flyers for expos in Dubai and Singapore.</li>
+          </ul>
+          <div class="chips tl-chips"><span>Figma</span><span>UI/UX</span><span>Photoshop</span><span>Reference letter received</span></div>
+        </article>
+      </li>
+
+      <li class="tl-item tl-end side-r">
+        <span class="tl-node" aria-hidden="true"></span>
+        <div class="tl-when mono">Next<small>open to opportunities</small></div>
+        <article class="tl-card tl-next">
+          <h3>Let's work together</h3>
+          <p>Looking for internships and collaborations in UI/UX and full-stack development.</p>
+          <a href="index.html#contact" class="btn btn-primary btn-sm" data-jump>Get in touch &rarr;</a>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="section reveal" id="projects">
   <div class="wrap">
     <div class="section-head">
-      <div class="section-head-left">
-        <div class="sec-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-        <h2>Featured Projects</h2>
+      <div class="sec-title tight">
+        <span class="mono sec-kicker">// 03 · projects</span>
+        <h2>Things I've <span class="grad-text">built</span></h2>
       </div>
-      <a href="work.html" class="view-all">View all projects →</a>
+      <a href="work.html" class="view-all">View all projects &rarr;</a>
     </div>
 
     <div class="project-grid compact">
@@ -257,120 +349,88 @@
   </div>
 </section>
 
-<section class="section reveal" id="designs">
+<!-- ================= DESIGNS (laptop) ================= -->
+<section class="section reveal alt-bg designs-section" id="designs">
   <div class="wrap">
     <div class="section-head">
-      <div class="section-head-left">
-        <div class="sec-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
-        <h2>Photoshop Designs</h2>
+      <div class="sec-title tight">
+        <span class="mono sec-kicker">// 04 · designs</span>
+        <h2>Photoshop <span class="grad-text">designs</span></h2>
       </div>
       <a href="designs.html" class="view-all">View all designs &rarr;</a>
     </div>
 
-    <div class="live-wall" aria-label="Photoshop designs, moving. Hover to pause, click to enlarge.">
-      <div class="live-col c1"><div class="live-track">
-        <figure class="live-item">
-        <button type="button" class="design-btn" data-lightbox="images/transformation.jpg" data-caption="Transformation Begins Within" aria-label="Open design: Transformation Begins Within">
-          <img src="images/transformation-thumb.jpg" width="1080" height="1920" loading="lazy" alt="Poster of colourful butterflies rising from an open book in a forest">
-          <span class="design-cap"><b>Transformation Begins Within</b><i>Photo manipulation</i></span>
-        </button>
-      </figure>
-        <figure class="live-item">
-        <button type="button" class="design-btn" data-lightbox="images/colours-so-real.jpg" data-caption="Colours So Real" aria-label="Open design: Colours So Real">
-          <img src="images/colours-so-real-thumb.jpg" width="1366" height="768" loading="lazy" alt="Butterflies, a rabbit in a top hat and a phone against a night city skyline">
-          <span class="design-cap"><b>Colours So Real</b><i>Advertising</i></span>
-        </button>
-      </figure>
-        <figure class="live-item">
-        <button type="button" class="design-btn" data-lightbox="images/sweet-juicy.jpg" data-caption="Sweet, Juicy, Unstoppable" aria-label="Open design: Sweet, Juicy, Unstoppable">
-          <img src="images/sweet-juicy-thumb.jpg" width="800" height="800" loading="lazy" alt="Watermelon slices and a lollipop in a splash of juice">
-          <span class="design-cap"><b>Sweet, Juicy, Unstoppable</b><i>Advertising</i></span>
-        </button>
-      </figure>
-        <figure class="live-item">
-        <button type="button" class="design-btn" data-lightbox="images/home-mobile.jpg" data-caption="Home Page: Mobile Layout" aria-label="Open design: Home Page: Mobile Layout">
-          <img src="images/home-mobile-thumb.jpg" width="1080" height="2940" loading="lazy" alt="Mobile home page design with profile, skill cards and project cards">
-          <span class="design-cap"><b>Home Page: Mobile Layout</b><i>Web design</i></span>
-        </button>
-      </figure>
-        <figure class="live-item">
-        <button type="button" class="design-btn" data-lightbox="images/filmstrip-banner.jpg" data-caption="Filmstrip Banner" aria-label="Open design: Filmstrip Banner">
-          <img src="images/filmstrip-banner-thumb.jpg" width="1357" height="1005" loading="lazy" alt="Curved film strip with five photos of children skating and a family picnic">
-          <span class="design-cap"><b>Filmstrip Banner</b><i>Layout</i></span>
-        </button>
-      </figure>
-      </div></div>
-      <div class="live-col c2"><div class="live-track">
-        <figure class="live-item">
-        <button type="button" class="design-btn" data-lightbox="images/portfolio-web.jpg" data-caption="Portfolio Website" aria-label="Open design: Portfolio Website">
-          <img src="images/portfolio-web-thumb.jpg" width="1366" height="768" loading="lazy" alt="Dark website design with a profile photo, info cards and featured projects">
-          <span class="design-cap"><b>Portfolio Website</b><i>Web design</i></span>
-        </button>
-      </figure>
-        <figure class="live-item">
-        <button type="button" class="design-btn" data-lightbox="images/studio-art.jpg" data-caption="Studio Art" aria-label="Open design: Studio Art">
-          <img src="images/studio-art-thumb.jpg" width="1366" height="1536" loading="lazy" alt="Soft green web layout for an art studio with a framed portrait">
-          <span class="design-cap"><b>Studio Art</b><i>Web design</i></span>
-        </button>
-      </figure>
-        <figure class="live-item">
-        <button type="button" class="design-btn" data-lightbox="images/travel-the-world.jpg" data-caption="Travel the World" aria-label="Open design: Travel the World">
-          <img src="images/travel-the-world-thumb.jpg" width="1690" height="770" loading="lazy" alt="Orange banner with a framed collage of world landmarks and the line Travel the World">
-          <span class="design-cap"><b>Travel the World</b><i>Advertising</i></span>
-        </button>
-      </figure>
-      </div></div>
-      <div class="live-col c3"><div class="live-track">
-        <figure class="live-item">
-        <button type="button" class="design-btn" data-lightbox="images/portfolio-poster.jpg" data-caption="Portfolio" aria-label="Open design: Portfolio">
-          <img src="images/portfolio-poster-thumb.jpg" width="1012" height="1600" loading="lazy" alt="Portfolio layout with a film strip of travel photos and a performance photo">
-          <span class="design-cap"><b>Portfolio</b><i>Layout</i></span>
-        </button>
-      </figure>
-        <figure class="live-item">
-        <button type="button" class="design-btn" data-lightbox="images/wonders.jpg" data-caption="Wonders of the World" aria-label="Open design: Wonders of the World">
-          <img src="images/wonders-thumb.jpg" width="1024" height="768" loading="lazy" alt="Framed collage of world landmarks across a field of orange flowers">
-          <span class="design-cap"><b>Wonders of the World</b><i>Photo manipulation</i></span>
-        </button>
-      </figure>
-        <figure class="live-item">
-        <button type="button" class="design-btn" data-lightbox="images/gallery-web.jpg" data-caption="Gallery Page: Web Layout" aria-label="Open design: Gallery Page: Web Layout">
-          <img src="images/gallery-web-thumb.jpg" width="1366" height="768" loading="lazy" alt="Gallery page design with filter chips and a grid of travel and music photos">
-          <span class="design-cap"><b>Gallery Page: Web Layout</b><i>Web design</i></span>
-        </button>
-      </figure>
-        <figure class="live-item">
-        <button type="button" class="design-btn" data-lightbox="images/celebration-poster.jpg" data-caption="Celebration Poster: National Day" aria-label="Open design: Celebration Poster: National Day">
-          <img src="images/celebration-poster-thumb.jpg" width="1366" height="1900" loading="lazy" alt="Singapore National Day poster with a child looking up, a flag, helicopters, fireworks and a film strip of photos">
-          <span class="design-cap"><b>Celebration Poster: National Day</b><i>Photo manipulation</i></span>
-        </button>
-      </figure>
-      </div></div>
-      <div class="live-col c4"><div class="live-track">
-        <figure class="live-item">
-        <button type="button" class="design-btn" data-lightbox="images/gallery-mobile.jpg" data-caption="Gallery Page: Mobile Layout" aria-label="Open design: Gallery Page: Mobile Layout">
-          <img src="images/gallery-mobile-thumb.jpg" width="1080" height="2940" loading="lazy" alt="Mobile gallery page design with filter chips and a photo grid">
-          <span class="design-cap"><b>Gallery Page: Mobile Layout</b><i>Web design</i></span>
-        </button>
-      </figure>
-        <figure class="live-item">
-        <button type="button" class="design-btn" data-lightbox="images/fire-ice.jpg" data-caption="Fire and Ice" aria-label="Open design: Fire and Ice">
-          <img src="images/fire-ice-thumb.jpg" width="800" height="800" loading="lazy" alt="A fire lion facing an ice dragon on a dark splattered background">
-          <span class="design-cap"><b>Fire and Ice</b><i>Photo manipulation</i></span>
-        </button>
-      </figure>
-        <figure class="live-item">
-        <button type="button" class="design-btn" data-lightbox="images/dreamscape.jpg" data-caption="Dreamscape of Fashion" aria-label="Open design: Dreamscape of Fashion">
-          <img src="images/dreamscape-thumb.jpg" width="1024" height="768" loading="lazy" alt="Handbags and heels standing on reflective water under a blue sky">
-          <span class="design-cap"><b>Dreamscape of Fashion</b><i>Advertising</i></span>
-        </button>
-      </figure>
-      </div></div>
+    <div class="laptop-wrap" id="laptop" tabindex="0" aria-label="Photoshop designs shown on a laptop. Use the arrow buttons or arrow keys to change design.">
+      <div class="laptop">
+        <div class="laptop-lid">
+          <button type="button" class="laptop-screen" id="lapScreen" aria-label="Enlarge this design">
+            <span class="slide on"><img class="bg" alt="" aria-hidden="true"><img class="fg" alt=""></span>
+            <span class="slide"><img class="bg" alt="" aria-hidden="true"><img class="fg" alt=""></span>
+            <span class="zoom-hint mono">click to enlarge</span>
+          </button>
+        </div>
+        <div class="laptop-base"><span></span></div>
+      </div>
+
+      <div class="lap-controls">
+        <button type="button" class="lap-btn" id="lapPrev" aria-label="Previous design">&#8249;</button>
+        <div class="lap-meta">
+          <div class="lap-title" id="lapTitle" aria-live="polite">&nbsp;</div>
+          <div class="lap-sub mono"><span id="lapCat"></span> · <span id="lapCount"></span></div>
+        </div>
+        <button type="button" class="lap-btn" id="lapNext" aria-label="Next design">&#8250;</button>
+        <button type="button" class="lap-play mono" id="lapPlay" aria-pressed="true">pause</button>
+      </div>
+      <div class="lap-dots" id="lapDots" role="tablist" aria-label="Choose a design"></div>
+    </div>
+    <noscript><p class="section-sub">Turn on JavaScript to flip through the designs here, or <a href="designs.html" style="color:var(--purple-soft)">open the full gallery</a>.</p></noscript>
+    <div id="lapProxies" class="vh" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section reveal" id="contact">
+  <div class="wrap">
+    <div class="sec-title">
+      <span class="mono sec-kicker">// 05 · contact</span>
+      <h2>Get in <span class="grad-text">touch</span></h2>
+      <p class="section-sub" style="max-width:600px;">If you would like to talk about a project, an opportunity or my music, send me a message. Email is the quickest way to reach me.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-details">
+        <h2>My details</h2>
+        <dl class="contact-list">
+          <div><dt>Name</dt><dd>Sahana Sriram</dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:sahanasriram19@gmail.com">sahanasriram19@gmail.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Singapore</dd></div>
+          <div><dt>Studying</dt><dd>Diploma in Information Technology, Year 2, Singapore Polytechnic</dd></div>
+          <div><dt>Specialising in</dt><dd>UI/UX design</dd></div>
+          <div><dt>Outside of IT</dt><dd>Carnatic classical vocal and violin</dd></div>
+        </dl>
+        <div class="contact-links">
+          <a href="https://github.com/sahanasriram19" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub &#8599;</a>
+          <a href="https://www.linkedin.com/in/sahanasriram19" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">LinkedIn &#8599;</a>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <h2>Send a message</h2>
+        <label for="cName">Your name</label>
+        <input type="text" id="cName" name="name" autocomplete="name" required>
+        <label for="cEmail">Your email</label>
+        <input type="email" id="cEmail" name="email" autocomplete="email" required>
+        <label for="cSubject">Subject</label>
+        <input type="text" id="cSubject" name="subject">
+        <label for="cMessage">Message</label>
+        <textarea id="cMessage" name="message" rows="6" required></textarea>
+        <button type="submit" class="btn btn-primary">Send message</button>
+        <p class="form-note" id="formNote" role="status">This opens your email app with the message filled in, ready to send.</p>
+      </form>
     </div>
   </div>
 </section>
 
-<footer id="contact">
+<footer>
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -379,8 +439,10 @@
       </div>
       <div class="footer-col">
         <h4>Quick Links</h4>
-        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#experience">Experience</a>
         <a href="work.html">Projects</a>
+        <a href="designs.html">Designs</a>
         <a href="contact.html">Contact</a>
       </div>
       <div class="footer-col">

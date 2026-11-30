@@ -36,16 +36,195 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  /* ---------- Active nav link (by current page) ---------- */
-  const navAnchors = document.querySelectorAll('.navlinks a');
+  /* ---------- Nav: page links, in-page jumps and scroll-spy ---------- */
+  const navAnchors = Array.from(document.querySelectorAll('.navlinks a'));
   const currentFile = document.body.dataset.parent || window.location.pathname.split('/').pop() || 'index.html';
-  navAnchors.forEach(a => {
-    const href = a.getAttribute('href');
-    const targetFile = href.split('#')[0] || 'index.html';
-    if (targetFile === currentFile && !href.includes('#')) {
-      a.classList.add('active');
+  const onHome = document.body.classList.contains('home');
+  const setActive = (el) => navAnchors.forEach(a => a.classList.toggle('active', a === el));
+
+  if (!onHome) {
+    // other pages: highlight the section this page belongs to
+    navAnchors.forEach(a => { if (a.dataset.page === currentFile) a.classList.add('active'); });
+  } else {
+    const jumpTo = (id, push) => {
+      const target = id ? document.getElementById(id) : document.getElementById('home');
+      if (!target) return false;
+      target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+      if (push) history.pushState(null, '', id ? '#' + id : window.location.pathname);
+      return true;
+    };
+    // links to a section of this page scroll instead of reloading
+    document.querySelectorAll('a[href^="index.html"], a[data-jump]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (!href.startsWith('index.html')) return;
+        const hash = href.split('#')[1] || '';
+        if (jumpTo(hash, true)) e.preventDefault();
+      });
+    });
+    // scroll-spy: highlight the section currently in view
+    const sections = ['home', 'about', 'experience', 'projects', 'designs', 'contact']
+      .map(id => document.getElementById(id)).filter(Boolean);
+    const linkFor = (id) => navAnchors.find(a => a.dataset.sec === id);
+    const spy = () => {
+      const y = window.scrollY + window.innerHeight * 0.35;
+      let current = sections[0];
+      sections.forEach(s => { if (s.offsetTop <= y) current = s; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
+      setActive(linkFor(current.id));
+    };
+    window.addEventListener('scroll', spy, { passive: true });
+    window.addEventListener('resize', spy);
+    spy();
+    if (location.hash) setTimeout(() => jumpTo(location.hash.slice(1), false), 60);
+  }
+
+  /* ---------- Hero: typed role line ---------- */
+  const typedEl = document.getElementById('typed');
+  if (typedEl) {
+    const phrases = ['full-stack developer', 'UI/UX designer', 'Carnatic vocalist & violinist', 'lifelong learner'];
+    if (prefersReducedMotion) {
+      typedEl.textContent = phrases[0];
+    } else {
+      let p = 0, c = 0, del = false;
+      const tick = () => {
+        const word = phrases[p];
+        c += del ? -1 : 1;
+        typedEl.textContent = word.slice(0, c);
+        let wait = del ? 35 : 70;
+        if (!del && c === word.length) { del = true; wait = 1600; }
+        else if (del && c === 0) { del = false; p = (p + 1) % phrases.length; wait = 350; }
+        setTimeout(tick, wait);
+      };
+      typedEl.textContent = '';
+      setTimeout(tick, 600);
     }
-  });
+  }
+
+  /* ---------- Experience timeline: line draws down and lights each job ---------- */
+  const tl = document.getElementById('timeline');
+  if (tl) {
+    const fill = tl.querySelector('.tl-fill');
+    const items = Array.from(tl.querySelectorAll('.tl-item'));
+    const drawTimeline = () => {
+      const r = tl.getBoundingClientRect();
+      const reach = Math.max(0, Math.min(r.height, window.innerHeight * 0.62 - r.top));
+      fill.style.height = reach + 'px';
+      items.forEach(it => {
+        const n = it.querySelector('.tl-node').getBoundingClientRect();
+        it.classList.toggle('on', n.top + n.height / 2 - r.top <= reach);
+      });
+    };
+    if (prefersReducedMotion) {
+      fill.style.height = '100%';
+      items.forEach(it => it.classList.add('on'));
+    } else {
+      window.addEventListener('scroll', drawTimeline, { passive: true });
+      window.addEventListener('resize', drawTimeline);
+      drawTimeline();
+    }
+  }
+
+  /* ---------- Designs on a laptop ---------- */
+  const lap = document.getElementById('laptop');
+  if (lap) {
+    const D = [
+      ['colours-so-real','Colours So Real','Advertising','Butterflies, a rabbit in a top hat and a phone against a night city skyline'],
+      ['travel-the-world','Travel the World','Advertising','Orange banner with a framed collage of world landmarks'],
+      ['transformation','Transformation Begins Within','Photo manipulation','Colourful butterflies rising from an open book in a forest'],
+      ['portfolio-web','Portfolio Website','Web design','Dark website design with a profile photo, info cards and featured projects'],
+      ['celebration-poster','Celebration Poster: National Day','Photo manipulation','Singapore National Day poster with a child looking up, a flag and a film strip of photos'],
+      ['sweet-juicy','Sweet, Juicy, Unstoppable','Advertising','Watermelon slices and a lollipop in a splash of juice'],
+      ['gallery-web','Gallery Page: Web Layout','Web design','Gallery page design with filter chips and a grid of photos'],
+      ['wonders','Wonders of the World','Photo manipulation','Framed collage of world landmarks across a field of orange flowers'],
+      ['fire-ice','Fire and Ice','Photo manipulation','A fire lion facing an ice dragon on a dark background'],
+      ['portfolio-poster','Portfolio','Layout','Portfolio layout with a film strip of travel photos and a performance photo'],
+      ['dreamscape','Dreamscape of Fashion','Advertising','Handbags and heels standing on reflective water'],
+      ['home-mobile','Home Page: Mobile Layout','Web design','Mobile home page design with profile, skill cards and project cards'],
+      ['studio-art','Studio Art','Web design','Soft green web layout for an art studio with a framed portrait'],
+      ['gallery-mobile','Gallery Page: Mobile Layout','Web design','Mobile gallery page design with a photo grid'],
+      ['filmstrip-banner','Filmstrip Banner','Layout','Curved film strip with five photos'],
+      ['fireworks','Fireworks','Illustration','Fireworks in purple, orange and red']
+    ];
+    const screen = document.getElementById('lapScreen');
+    const slides = Array.from(screen.querySelectorAll('.slide'));
+    const titleEl = document.getElementById('lapTitle');
+    const catEl = document.getElementById('lapCat');
+    const countEl = document.getElementById('lapCount');
+    const dotsEl = document.getElementById('lapDots');
+    const proxies = document.getElementById('lapProxies');
+    const playBtn = document.getElementById('lapPlay');
+    let idx = 0, front = 0, timer = null, playing = !prefersReducedMotion, hovering = false;
+
+    // hidden buttons so the full-size viewer can step through every design
+    const proxyBtns = D.map(([slug, title, , alt], i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.tabIndex = -1;
+      b.dataset.lightbox = 'images/' + slug + '.jpg';
+      b.dataset.caption = title;
+      const im = document.createElement('img'); im.alt = alt; b.appendChild(im);
+      proxies.appendChild(b);
+      return b;
+    });
+    const dots = D.map(([, title], i) => {
+      const d = document.createElement('button');
+      d.type = 'button'; d.setAttribute('aria-label', 'Show design ' + (i + 1) + ': ' + title);
+      d.addEventListener('click', () => { go(i); restart(); });
+      dotsEl.appendChild(d);
+      return d;
+    });
+
+    const src = (i) => 'images/' + D[i][0] + '-thumb.jpg';
+    const paint = (slide, i) => {
+      slide.querySelectorAll('img').forEach(im => { im.src = src(i); });
+      slide.querySelector('.fg').alt = D[i][3];
+    };
+    const go = (i) => {
+      idx = (i + D.length) % D.length;
+      const next = 1 - front;
+      paint(slides[next], idx);
+      slides[front].classList.remove('on');
+      slides[next].classList.add('on');
+      front = next;
+      titleEl.textContent = D[idx][1];
+      catEl.textContent = D[idx][2];
+      countEl.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(D.length).padStart(2, '0');
+      dots.forEach((d, k) => d.classList.toggle('on', k === idx));
+      new Image().src = src((idx + 1) % D.length); // warm up the next one
+    };
+    const restart = () => {
+      clearTimeout(timer);
+      if (playing && !hovering) timer = setTimeout(() => { go(idx + 1); restart(); }, 5000);
+    };
+    document.getElementById('lapPrev').addEventListener('click', () => { go(idx - 1); restart(); });
+    document.getElementById('lapNext').addEventListener('click', () => { go(idx + 1); restart(); });
+    playBtn.addEventListener('click', () => {
+      playing = !playing;
+      playBtn.textContent = playing ? 'pause' : 'play';
+      playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      restart();
+    });
+    if (prefersReducedMotion) { playBtn.textContent = 'play'; playBtn.setAttribute('aria-pressed', 'false'); }
+    lap.addEventListener('mouseenter', () => { hovering = true; restart(); });
+    lap.addEventListener('mouseleave', () => { hovering = false; restart(); });
+    lap.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { go(idx - 1); restart(); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { go(idx + 1); restart(); e.preventDefault(); }
+    });
+    // swipe on touch screens
+    let sx = null;
+    screen.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    screen.addEventListener('touchend', (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) { go(idx + (dx < 0 ? 1 : -1)); restart(); screen.dataset.swiped = '1'; }
+    });
+    screen.addEventListener('click', () => {
+      if (screen.dataset.swiped) { delete screen.dataset.swiped; return; }
+      proxyBtns[idx].click();
+    });
+    go(0); restart();
+  }
 
   /* ---------- Image lightbox (case studies and design gallery) ---------- */
   const lightbox = document.getElementById('lightbox');
@@ -81,7 +260,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       lightbox.hidden = true;
       lbImg.removeAttribute('src');
       document.body.style.overflow = '';
-      if (triggers[current]) triggers[current].focus();
+      if (triggers[current]) triggers[current].focus({ preventScroll: true });
     };
     const step = (dir) => {
       const list = visibleTriggers();
@@ -120,20 +299,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       items.forEach(it => { it.hidden = !(f === 'all' || it.dataset.cat === f); });
     }));
   }
-
-  /* ---------- Live design wall: duplicate items for a seamless loop ---------- */
-  document.querySelectorAll('.live-track').forEach(track => {
-    const originals = Array.from(track.children);
-    originals.forEach(orig => {
-      const clone = orig.cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      const btn = clone.querySelector('button');
-      btn.tabIndex = -1;
-      btn.removeAttribute('data-lightbox');
-      btn.addEventListener('click', () => orig.querySelector('button').click());
-      track.appendChild(clone);
-    });
-  });
 
   /* ---------- Mosaic layout (designs page) ---------- */
   const mosaic = document.querySelector('[data-mosaic]');
