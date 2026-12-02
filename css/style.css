@@ -873,3 +873,5 @@ button.k{cursor:pointer;transition:transform .08s,box-shadow .08s,background .2s
 }
 
 .project-thumb.n7,.thumb-sm.n7{background:linear-gradient(135deg,#134E4A 0%,#14B8A6 100%);}
+
+.hero-note{margin-top:34px;padding-top:20px;border-top:1px solid var(--border);font-size:0.92rem;color:var(--text-mute);}

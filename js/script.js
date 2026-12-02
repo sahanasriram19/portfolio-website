@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   /* ---------- Hero: typed role line ---------- */
   const typedEl = document.getElementById('typed');
   if (typedEl) {
-    const phrases = ['full-stack developer', 'UI/UX designer', 'Carnatic vocalist & violinist', 'lifelong learner'];
+    const phrases = ['full-stack developer', 'UI/UX designer', 'Carnatic vocalist & violinist'];
     if (prefersReducedMotion) {
       typedEl.textContent = phrases[0];
     } else {
