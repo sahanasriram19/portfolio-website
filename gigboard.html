@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GigBoard — Case Study</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="description" content="GigBoard: a gig job board built as a team project. I built job posting and search, and the CI pipeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-parent="work.html">
+
+<div id="navbar-placeholder"></div>
+
+<header class="cs-hero">
+  <div class="wrap cs-hero-grid">
+    <div>
+      <a href="work.html" class="cs-back">&larr; All projects</a>
+      <h1>GigBoard</h1>
+      <p class="cs-lede">A job board for short gigs, internships and first jobs. Employers post work and students find it. I built job posting and search across the database, the API and the pages, and I set up the CI pipeline for the team.</p>
+      <ul class="cs-facts"><li><span>Type</span>Team web app, CICD module (ST0526)</li><li><span>Stack</span>Node.js, Express, PostgreSQL</li><li><span>Testing</span>Jest, Playwright, GitHub Actions</li><li><span>My part</span>Job posting &amp; search, CI pipeline</li></ul>
+    </div>
+    <div class="cs-hero-visual">
+      <img src="images/gigboard-browse.jpg" width="1400" height="846" alt="GigBoard browse jobs page with search, filters and job cards">
+    </div>
+  </div>
+</header>
+
+<section class="cs-section reveal">
+  <div class="wrap">
+    <h2>One feature, top to bottom</h2>
+    <div class="cs-steps"><div><h3>Database</h3><p>A jobs table with type, pay, dates, slots, an apply-by deadline and a status. Hired and applicant counts are read live from the applications table.</p></div><div><h3>API</h3><p>Eight routes under /api/jobs for search, create, edit, close, reopen and delete. Every query is parameterised and every route checks who is logged in.</p></div><div><h3>Pages</h3><p>Browse, job details, post or edit a job, and My jobs, all sharing one stylesheet and one nav bar.</p></div><div><h3>Tests</h3><p>38 unit, 30 integration and 10 browser tests of mine, all run on every pull request.</p></div></div>
+    <p class="cs-aside">The job pages sit in the middle of a longer journey: an employer logs in, posts a job, a student finds it and applies, then the employer opens the applicants page. Four different members built those steps, and my pages had to fit between them.</p>
+  </div>
+</section>
+
+<section class="cs-section reveal">
+  <div class="wrap cs-split">
+    <h2>Decisions I made</h2>
+    <div class="cs-list"><div class="cs-item"><h3>Build without waiting</h3><p>Login was not ready when I started. I agreed the interface with the teammate building it and wrote a temporary stand-in with the same shape, so I could build and test everything in parallel. Swapping in the real login later was a one-line change.</p></div><div class="cs-item"><h3>Safe delete</h3><p>Deleting a job that already has applicants would wipe those workers&rsquo; history. Those jobs are marked cancelled instead.</p></div><div class="cs-item"><h3>Security by default</h3><p>Escaped search text, escaped output, and a &ldquo;not found&rdquo; reply instead of &ldquo;forbidden&rdquo; for jobs a user may not see, so hidden jobs cannot be found by guessing IDs.</p></div><div class="cs-item"><h3>Fewer mistakes for employers</h3><p>Date pickers that only allow valid dates, a live preview of the job, job type cards that explain who will see it, and one-click repost.</p></div></div>
+  </div>
+  <div class="wrap">
+    <p class="cs-closing">I came up with 26 ideas for the feature, delivered 23 and left 3 in the backlog, starting with what my teammates&rsquo; pages depended on.</p>
+  </div>
+</section>
+
+<section class="cs-section reveal">
+  <div class="wrap">
+    <h2>What CI caught</h2>
+    <div class="cs-steps">
+      <div><h3>A lint error</h3><p>An unused import that nobody had noticed on their own laptops.</p></div>
+      <div><h3>A test that depended on others</h3><p>It passed alone but failed when every suite shared the test database. I changed it to check the seeded jobs are included, after agreeing it with the author.</p></div>
+      <div><h3>A runner update</h3><p>GitHub&rsquo;s latest Ubuntu image was not supported by Playwright yet, so I pinned the runner to 24.04.</p></div>
+      <div><h3>The result</h3><p>The final team suite has 128 unit, 187 integration and 14 browser tests, and every pull request runs them.</p></div>
+    </div>
+    <p class="cs-aside">The pipeline runs on every push and pull request: it starts PostgreSQL 16, then runs ESLint, the unit tests, the integration tests and the Playwright tests. If I did it again I would set it up on day one, because it runs everyone&rsquo;s code together on a clean machine and shows problems that &ldquo;works on my laptop&rdquo; hides.</p>
+  </div>
+</section>
+
+<section class="cs-section reveal">
+  <div class="wrap cs-split">
+    <h2>What went wrong</h2>
+    <div class="cs-list"><div class="cs-item"><h3>A merge deleted my files</h3><p>A conflict resolution on main removed three of my files and broke all four of my pages. I found the deletions in the pull output, restored the files from the previous commit and raised it with the team.</p></div><div class="cs-item"><h3>Features that worked alone, not together</h3><p>My &ldquo;View applicants&rdquo; links used ?job_id= while the applicants page read ?jobId=. End-to-end testing found it. We now agree URL parameters and page names early.</p></div><div class="cs-item"><h3>Editing shared pages</h3><p>While I built the shared stylesheet and nav bar, three teammates merged changes to the same pages. I pulled the latest main and reapplied my work on top, so none of their features were lost.</p></div><div class="cs-item"><h3>Flaky tests</h3><p>A lockout test failed by 6 ms because two clocks disagreed. I gave it a small tolerance. Running integration tests one file at a time in CI is still open for the team.</p></div></div>
+  </div>
+</section>
+
+<section class="cs-section reveal" id="screens">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="cs-hint">Click one to enlarge it.</p>
+    <div class="cs-boards">
+      <figure class="cs-board">
+        <button type="button" class="cs-board-btn" data-lightbox="images/gigboard-browse.jpg" data-caption="Browse jobs" aria-label="Open screenshot: Browse jobs">
+          <img src="images/gigboard-browse.jpg" width="1400" height="846" loading="lazy" alt="GigBoard browse page with a search bar, job type filters and a grid of job cards">
+        </button>
+        <figcaption><strong>Browse jobs.</strong> A student sees short-term jobs and internships. Keyword and location search, filters, a closing-soon toggle and sorting.</figcaption>
+      </figure>
+      <figure class="cs-board">
+        <button type="button" class="cs-board-btn" data-lightbox="images/gigboard-job-worker.jpg" data-caption="Job details as a worker" aria-label="Open screenshot: Job details as a worker">
+          <img src="images/gigboard-job-worker.jpg" width="1400" height="835" loading="lazy" alt="Job details page for a photographer job with an apply form">
+        </button>
+        <figcaption><strong>Job details as a worker.</strong> Facts, a slots-filled bar and the apply form that a teammate built into my page.</figcaption>
+      </figure>
+      <figure class="cs-board">
+        <button type="button" class="cs-board-btn" data-lightbox="images/gigboard-post-job.jpg" data-caption="Post a job" aria-label="Open screenshot: Post a job">
+          <img src="images/gigboard-post-job.jpg" width="1400" height="787" loading="lazy" alt="Post a job form with a live preview card beside it">
+        </button>
+        <figcaption><strong>Post a job.</strong> Numbered sections and a live preview that updates as the employer types.</figcaption>
+      </figure>
+      <figure class="cs-board">
+        <button type="button" class="cs-board-btn" data-lightbox="images/gigboard-post-errors.jpg" data-caption="Inline form errors" aria-label="Open screenshot: Inline form errors">
+          <img src="images/gigboard-post-errors.jpg" width="1400" height="850" loading="lazy" alt="Post a job form with red error messages under empty fields">
+        </button>
+        <figcaption><strong>Inline form errors.</strong> The browser and the server use the same rules, so errors show under the right field.</figcaption>
+      </figure>
+      <figure class="cs-board">
+        <button type="button" class="cs-board-btn" data-lightbox="images/gigboard-my-jobs.jpg" data-caption="My jobs" aria-label="Open screenshot: My jobs">
+          <img src="images/gigboard-my-jobs.jpg" width="1400" height="734" loading="lazy" alt="My jobs table with status tabs and edit, repost, close and delete buttons">
+        </button>
+        <figcaption><strong>My jobs.</strong> Status tabs with counts, x/y hired, applicant numbers and quick actions.</figcaption>
+      </figure>
+      <figure class="cs-board">
+        <button type="button" class="cs-board-btn" data-lightbox="images/gigboard-safe-delete.jpg" data-caption="Safe delete" aria-label="Open screenshot: Safe delete">
+          <img src="images/gigboard-safe-delete.jpg" width="1400" height="700" loading="lazy" alt="Confirm dialog saying a job with applications will be cancelled instead of deleted">
+        </button>
+        <figcaption><strong>Safe delete.</strong> A job with applicants is cancelled instead of deleted, so workers keep their history.</figcaption>
+      </figure>
+      <figure class="cs-board">
+        <button type="button" class="cs-board-btn" data-lightbox="images/gigboard-repost.jpg" data-caption="Repost a past job" aria-label="Open screenshot: Repost a past job">
+          <img src="images/gigboard-repost.jpg" width="1400" height="845" loading="lazy" alt="Repost form pre-filled from an earlier job with a live preview">
+        </button>
+        <figcaption><strong>Repost a past job.</strong> Details are copied from an old job and the dates are left blank for the employer to pick again.</figcaption>
+      </figure>
+      <figure class="cs-board">
+        <button type="button" class="cs-board-btn" data-lightbox="images/gigboard-job-owner.jpg" data-caption="Job details as the owner" aria-label="Open screenshot: Job details as the owner">
+          <img src="images/gigboard-job-owner.jpg" width="1400" height="527" loading="lazy" alt="Job details page showing owner actions">
+        </button>
+        <figcaption><strong>Job details as the owner.</strong> The owner sees Edit, View applicants, Repost, Close and Delete on the same page.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section reveal">
+  <div class="wrap">
+    <h2>Pull requests</h2>
+    <div class="cs-boards">
+      <figure class="cs-board">
+        <button type="button" class="cs-board-btn" data-lightbox="images/gigboard-pr-merged.jpg" data-caption="A merged pull request" aria-label="Open screenshot: A merged pull request">
+          <img src="images/gigboard-pr-merged.jpg" width="1341" height="835" loading="lazy" alt="GitHub pull request page marked merged with 1 check passed">
+        </button>
+        <figcaption><strong>A merged pull request.</strong> The shared stylesheet and nav bar for every member's pages, merged with one check passed.</figcaption>
+      </figure>
+      <figure class="cs-board">
+        <button type="button" class="cs-board-btn" data-lightbox="images/gigboard-prs.jpg" data-caption="My pull requests" aria-label="Open screenshot: My pull requests">
+          <img src="images/gigboard-prs.jpg" width="1400" height="838" loading="lazy" alt="GitHub list of pull requests authored by me">
+        </button>
+        <figcaption><strong>My pull requests.</strong> Every feature went through its own branch, a pull request and a review before it reached main.</figcaption>
+      </figure>
+    </div>
+    <div class="btn-row cs-end">
+      <a href="work.html" class="btn btn-ghost">&larr; All projects</a>
+      <a href="mailto:sahanasriram19@gmail.com" class="btn btn-primary">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
+  <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+  <button type="button" class="lightbox-nav prev" aria-label="Previous screenshot">&#8249;</button>
+  <button type="button" class="lightbox-nav next" aria-label="Next screenshot">&#8250;</button>
+  <div class="lightbox-stage"><img id="lightboxImg" alt=""></div>
+  <p class="lightbox-caption" id="lightboxCap"></p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html"><span class="a">SA</span><span class="b">HANA</span></a>
+        <p>Building technology with creativity and curiosity.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="work.html">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect With Me</h4>
+        <span>sahanasriram19@gmail.com</span>
+        <span>Singapore</span>
+      </div>
+      <div class="footer-cta">
+        <h4 style="margin-bottom:8px;">Let's Connect</h4>
+        <p>I'm open to opportunities and collaborations.</p>
+        <a href="mailto:sahanasriram19@gmail.com" class="btn btn-primary">Get In Touch</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Sahana Sriram. Built with passion.</span>
+      <div class="footer-social">
+        <a href="https://github.com/sahanasriram19" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+        <a href="https://www.linkedin.com/in/sahanasriram19" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="mailto:sahanasriram19@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 6-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" aria-label="Back to top">↑</button>
+<script src="js/script.js"></script>
+</body>
+</html>

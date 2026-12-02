@@ -871,3 +871,5 @@ button.k{cursor:pointer;transition:transform .08s,box-shadow .08s,background .2s
   .hero-photos .p1{width:min(200px,50vw);}
   .hero-photos .p2{width:min(172px,44vw);margin:40px 0 0 -26px;}
 }
+
+.project-thumb.n7,.thumb-sm.n7{background:linear-gradient(135deg,#134E4A 0%,#14B8A6 100%);}
