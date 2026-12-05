@@ -273,7 +273,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
     const restart = (wait) => {
       clearTimeout(timer);
-      if (playing && !hovering) timer = setTimeout(() => { go(idx + 1); restart(); }, wait || 5000);
+      if (playing && !hovering) timer = setTimeout(() => { go(idx + 1); restart(); }, wait || 3500);
     };
     prevBtn.addEventListener('click', () => { go(idx - 1); restart(); });
     nextBtn.addEventListener('click', () => { go(idx + 1); restart(); });
@@ -314,7 +314,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   makeViewer({ root: 'laptop', list: LAPTOP_DESIGNS, screen: 'lapScreen', title: 'lapTitle', cat: 'lapCat', count: 'lapCount',
     dots: 'lapDots', proxies: 'lapProxies', play: 'lapPlay', prev: 'lapPrev', next: 'lapNext' });
   makeViewer({ root: 'phone', list: PHONE_DESIGNS, screen: 'phScreen', title: 'phTitle', cat: 'phCat', count: 'phCount',
-    dots: 'phDots', proxies: 'phProxies', play: 'phPlay', prev: 'phPrev', next: 'phNext', firstWait: 2800 });
+    dots: 'phDots', proxies: 'phProxies', play: 'phPlay', prev: 'phPrev', next: 'phNext', firstWait: 1800 });
 
   /* ---------- Image lightbox (case studies and design gallery) ---------- */
   const lightbox = document.getElementById('lightbox');
