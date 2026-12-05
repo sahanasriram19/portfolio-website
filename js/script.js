@@ -211,7 +211,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       ['home-mobile','Home Page: Mobile Layout','Web design','Mobile home page design with profile, skill cards and project cards'],
       ['studio-art','Studio Art','Web design','Soft green web layout for an art studio with a framed portrait'],
       ['gallery-mobile','Gallery Page: Mobile Layout','Web design','Mobile gallery page design with a photo grid'],
-      ['filmstrip-banner','Filmstrip Banner','Layout','Curved film strip with five photos']
+      ['filmstrip-banner','Filmstrip Banner','Layout','Curved film strip with five photos'],
+      ['trailnest-icon','TrailNest: App Icon','App design','TrailNest app icon, a pocket compass with a leaf needle over a map of Singapore'],
+      ['trailnest-splash','TrailNest: Splash Screen','App design','TrailNest splash screen with the compass logo on a dark green trail map'],
+      ['trailnest-login','TrailNest: Login Screen','App design','TrailNest login screen with email and password fields'],
+      ['trailnest-main','TrailNest: Main Screen','App design','TrailNest main screen with search, weather and trail tiles']
     ];
     const screen = document.getElementById('lapScreen');
     const slides = Array.from(screen.querySelectorAll('.slide'));
@@ -380,6 +384,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const GAP = 12;
     const layout = () => {
       const W = mosaic.clientWidth;
+      if (!W) return; // hidden view: lay out when it is shown
       const target = W < 560 ? 190 : W < 900 ? 240 : 300;
       const items = Array.from(mosaic.querySelectorAll('.design-item')).filter(i => !i.hidden);
       let row = [], sum = 0;
@@ -404,6 +409,20 @@ document.addEventListener('DOMContentLoaded', async () => {
     let t;
     window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(layout, 80); });
     document.querySelectorAll('#designFilters .filter-chip').forEach(chip => chip.addEventListener('click', () => setTimeout(layout, 0)));
+  }
+
+  /* ---------- Designs page: showcase / all designs switch ---------- */
+  const viewBtns = document.querySelectorAll('.dz-switch [data-view]');
+  if (viewBtns.length) {
+    const showcase = document.getElementById('viewShowcase');
+    const all = document.getElementById('viewAll');
+    viewBtns.forEach(btn => btn.addEventListener('click', () => {
+      const v = btn.dataset.view;
+      viewBtns.forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      showcase.hidden = v !== 'showcase';
+      all.hidden = v !== 'all';
+      window.dispatchEvent(new Event('resize')); // re-run the mosaic now that it has a width
+    }));
   }
 
   /* ---------- Contact form: opens the visitor's email app ---------- */

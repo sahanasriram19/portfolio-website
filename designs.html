@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Photoshop Designs</title>
+<title>Designs</title>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="description" content="Photoshop designs by Sahana Sriram: photo manipulation, advertising, layouts and web design.">
+<meta name="description" content="Designs by Sahana Sriram: photo manipulation, advertising, layouts, web design and app design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -17,25 +17,133 @@
 
 <section class="page-head reveal">
   <div class="wrap">
-    <h1>Photoshop <span class="grad-text">designs.</span></h1>
-    <p class="section-sub" style="max-width:620px;">Posters, adverts, layouts and web mockups I made in Adobe Photoshop. Click any design to see it full size.</p>
-    <div class="filter-row" id="designFilters"><button type="button" class="filter-chip active" data-filter="all">All</button><button type="button" class="filter-chip" data-filter="Photo manipulation">Photo manipulation</button><button type="button" class="filter-chip" data-filter="Advertising">Advertising</button><button type="button" class="filter-chip" data-filter="Layout">Layout</button><button type="button" class="filter-chip" data-filter="Web design">Web design</button><button type="button" class="filter-chip" data-filter="Illustration">Illustration</button></div>
+    <h1>Design <span class="grad-text">work.</span></h1>
+    <p class="section-sub" style="max-width:620px;">Posters, adverts, layouts and web mockups from Photoshop, plus app screens and an icon from Illustrator. Click any design to see it full size.</p>
   </div>
 </section>
 
-<section class="section reveal" style="padding-top:30px;">
+<div class="wrap dz-switch-row">
+  <div class="dz-switch" role="group" aria-label="Choose a view">
+    <button type="button" class="active" data-view="showcase" aria-pressed="true">Showcase</button>
+    <button type="button" data-view="all" aria-pressed="false">All designs</button>
+  </div>
+</div>
+
+<div id="viewShowcase">
+
+<section class="section dz-sec reveal" id="dz-web">
   <div class="wrap">
+    <div class="dz-head"><h2>Web design</h2><p>Website layouts, drawn in Photoshop before any code.</p></div>
+    <div class="dz-browsers">
+        <figure class="dz-item dz-browser">
+          <button type="button" class="dz-btn" data-lightbox="images/portfolio-web.jpg" data-caption="Portfolio Website" aria-label="Open design: Portfolio Website"><span class="dz-bar" aria-hidden="true"><i></i><i></i><i></i><u></u></span><img src="images/portfolio-web-thumb.jpg" width="1366" height="768" loading="lazy" alt="Dark website design with a profile photo, info cards and featured projects"></button>
+          <figcaption><b>Portfolio Website</b><i>Web design</i></figcaption>
+        </figure>
+        <figure class="dz-item dz-browser">
+          <button type="button" class="dz-btn" data-lightbox="images/gallery-web.jpg" data-caption="Gallery Page: Web Layout" aria-label="Open design: Gallery Page: Web Layout"><span class="dz-bar" aria-hidden="true"><i></i><i></i><i></i><u></u></span><img src="images/gallery-web-thumb.jpg" width="1366" height="768" loading="lazy" alt="Gallery page design with filter chips and a grid of travel and music photos"></button>
+          <figcaption><b>Gallery Page: Web Layout</b><i>Web design</i></figcaption>
+        </figure>
+        <figure class="dz-item dz-browser" data-wide>
+          <button type="button" class="dz-btn" data-lightbox="images/studio-art.jpg" data-caption="Studio Art" aria-label="Open design: Studio Art"><span class="dz-bar" aria-hidden="true"><i></i><i></i><i></i><u></u></span><img src="images/studio-art-thumb.jpg" width="1366" height="1536" loading="lazy" alt="Soft green web layout for an art studio with a framed portrait"></button>
+          <figcaption><b>Studio Art</b><i>Web design</i></figcaption>
+        </figure>
+    </div>
+    <h3 class="dz-sub">Mobile layouts</h3>
+    <div class="dz-phones">
+        <figure class="dz-item dz-phone">
+          <button type="button" class="dz-btn" data-lightbox="images/home-mobile.jpg" data-caption="Home Page: Mobile Layout" aria-label="Open design: Home Page: Mobile Layout"><img src="images/home-mobile-thumb.jpg" width="1080" height="2940" loading="lazy" alt="Mobile home page design with profile, skill cards and project cards"></button>
+          <figcaption><b>Home Page: Mobile Layout</b><i>Web design</i></figcaption>
+        </figure>
+        <figure class="dz-item dz-phone">
+          <button type="button" class="dz-btn" data-lightbox="images/gallery-mobile.jpg" data-caption="Gallery Page: Mobile Layout" aria-label="Open design: Gallery Page: Mobile Layout"><img src="images/gallery-mobile-thumb.jpg" width="1080" height="2940" loading="lazy" alt="Mobile gallery page design with filter chips and a photo grid"></button>
+          <figcaption><b>Gallery Page: Mobile Layout</b><i>Web design</i></figcaption>
+        </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section dz-sec reveal alt-bg" id="dz-app">
+  <div class="wrap">
+    <div class="dz-head"><h2>App design</h2><p>TrailNest, a walking app for Singapore&rsquo;s trails: the icon and three screens, all drawn in Illustrator.</p></div>
+    <div class="dz-phones dz-app">
+        <figure class="dz-item dz-phone">
+          <button type="button" class="dz-btn" data-lightbox="images/trailnest-splash.jpg" data-caption="TrailNest: Splash Screen" aria-label="Open design: TrailNest: Splash Screen"><img src="images/trailnest-splash-thumb.jpg" width="404" height="876" loading="lazy" alt="TrailNest splash screen with the compass logo, the name and tagline on a dark green trail map"></button>
+          <figcaption><b>TrailNest: Splash Screen</b><i>App design</i></figcaption>
+        </figure>
+        <figure class="dz-item dz-phone">
+          <button type="button" class="dz-btn" data-lightbox="images/trailnest-login.jpg" data-caption="TrailNest: Login Screen" aria-label="Open design: TrailNest: Login Screen"><img src="images/trailnest-login-thumb.jpg" width="404" height="878" loading="lazy" alt="TrailNest login screen with a welcome message, email and password fields and Google and Apple sign-in"></button>
+          <figcaption><b>TrailNest: Login Screen</b><i>App design</i></figcaption>
+        </figure>
+        <figure class="dz-item dz-phone">
+          <button type="button" class="dz-btn" data-lightbox="images/trailnest-main.jpg" data-caption="TrailNest: Main Screen" aria-label="Open design: TrailNest: Main Screen"><img src="images/trailnest-main-thumb.jpg" width="404" height="878" loading="lazy" alt="TrailNest main screen with search, weather, a bento grid of walk tiles, a guided walk and a featured trail"></button>
+          <figcaption><b>TrailNest: Main Screen</b><i>App design</i></figcaption>
+        </figure>
+        <figure class="dz-item dz-icon">
+          <button type="button" class="dz-btn" data-lightbox="images/trailnest-icon.jpg" data-caption="TrailNest: App Icon" aria-label="Open design: TrailNest: App Icon"><img src="images/trailnest-icon-thumb.jpg" width="640" height="644" loading="lazy" alt="TrailNest app icon, a pocket compass with a leaf needle over a map of Singapore and an orchid pin"></button>
+          <figcaption><b>TrailNest: App Icon</b><i>App design</i></figcaption>
+        </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section dz-sec reveal" id="dz-posters">
+  <div class="wrap">
+    <div class="dz-head"><h2>Posters &amp; adverts</h2><p>Photo manipulation, ads and layouts, all made in Photoshop.</p></div>
+    <div class="dz-wall">
+        <figure class="dz-item dz-poster" style="--tilt:-2.2deg">
+          <button type="button" class="dz-btn" data-lightbox="images/colours-so-real.jpg" data-caption="Colours So Real" aria-label="Open design: Colours So Real"><img src="images/colours-so-real-thumb.jpg" width="1366" height="768" loading="lazy" alt="Butterflies, a rabbit in a top hat and a phone against a night city skyline"></button>
+          <figcaption><b>Colours So Real</b><i>Advertising</i></figcaption>
+        </figure>
+        <figure class="dz-item dz-poster" style="--tilt:1.6deg">
+          <button type="button" class="dz-btn" data-lightbox="images/travel-the-world.jpg" data-caption="Travel the World" aria-label="Open design: Travel the World"><img src="images/travel-the-world-thumb.jpg" width="1690" height="770" loading="lazy" alt="Orange banner with a framed collage of world landmarks and the line Travel the World"></button>
+          <figcaption><b>Travel the World</b><i>Advertising</i></figcaption>
+        </figure>
+        <figure class="dz-item dz-poster" style="--tilt:-1.2deg">
+          <button type="button" class="dz-btn" data-lightbox="images/celebration-poster.jpg" data-caption="Celebration Poster: National Day" aria-label="Open design: Celebration Poster: National Day"><img src="images/celebration-poster-thumb.jpg" width="1366" height="1900" loading="lazy" alt="Singapore National Day poster with a child looking up, a flag, helicopters, fireworks and a film strip of photos"></button>
+          <figcaption><b>Celebration Poster: National Day</b><i>Photo manipulation</i></figcaption>
+        </figure>
+        <figure class="dz-item dz-poster" style="--tilt:2.4deg">
+          <button type="button" class="dz-btn" data-lightbox="images/sweet-juicy.jpg" data-caption="Sweet, Juicy, Unstoppable" aria-label="Open design: Sweet, Juicy, Unstoppable"><img src="images/sweet-juicy-thumb.jpg" width="800" height="800" loading="lazy" alt="Watermelon slices and a lollipop in a splash of juice"></button>
+          <figcaption><b>Sweet, Juicy, Unstoppable</b><i>Advertising</i></figcaption>
+        </figure>
+        <figure class="dz-item dz-poster" style="--tilt:-1.8deg">
+          <button type="button" class="dz-btn" data-lightbox="images/transformation.jpg" data-caption="Transformation Begins Within" aria-label="Open design: Transformation Begins Within"><img src="images/transformation-thumb.jpg" width="1080" height="1920" loading="lazy" alt="Poster of colourful butterflies rising from an open book in a forest"></button>
+          <figcaption><b>Transformation Begins Within</b><i>Photo manipulation</i></figcaption>
+        </figure>
+        <figure class="dz-item dz-poster" style="--tilt:1.1deg">
+          <button type="button" class="dz-btn" data-lightbox="images/wonders.jpg" data-caption="Wonders of the World" aria-label="Open design: Wonders of the World"><img src="images/wonders-thumb.jpg" width="1024" height="768" loading="lazy" alt="Framed collage of world landmarks across a field of orange flowers"></button>
+          <figcaption><b>Wonders of the World</b><i>Photo manipulation</i></figcaption>
+        </figure>
+        <figure class="dz-item dz-poster" style="--tilt:-2.6deg">
+          <button type="button" class="dz-btn" data-lightbox="images/fire-ice.jpg" data-caption="Fire and Ice" aria-label="Open design: Fire and Ice"><img src="images/fire-ice-thumb.jpg" width="800" height="800" loading="lazy" alt="A fire lion facing an ice dragon on a dark splattered background"></button>
+          <figcaption><b>Fire and Ice</b><i>Photo manipulation</i></figcaption>
+        </figure>
+        <figure class="dz-item dz-poster" style="--tilt:1.8deg">
+          <button type="button" class="dz-btn" data-lightbox="images/portfolio-poster.jpg" data-caption="Portfolio" aria-label="Open design: Portfolio"><img src="images/portfolio-poster-thumb.jpg" width="1012" height="1600" loading="lazy" alt="Portfolio layout with a film strip of travel photos and a performance photo"></button>
+          <figcaption><b>Portfolio</b><i>Layout</i></figcaption>
+        </figure>
+        <figure class="dz-item dz-poster" style="--tilt:-0.9deg">
+          <button type="button" class="dz-btn" data-lightbox="images/dreamscape.jpg" data-caption="Dreamscape of Fashion" aria-label="Open design: Dreamscape of Fashion"><img src="images/dreamscape-thumb.jpg" width="1024" height="768" loading="lazy" alt="Handbags and heels standing on reflective water under a blue sky"></button>
+          <figcaption><b>Dreamscape of Fashion</b><i>Advertising</i></figcaption>
+        </figure>
+        <figure class="dz-item dz-poster" style="--tilt:2.1deg">
+          <button type="button" class="dz-btn" data-lightbox="images/filmstrip-banner.jpg" data-caption="Filmstrip Banner" aria-label="Open design: Filmstrip Banner"><img src="images/filmstrip-banner-thumb.jpg" width="1357" height="1005" loading="lazy" alt="Curved film strip with five photos of children skating and a family picnic"></button>
+          <figcaption><b>Filmstrip Banner</b><i>Layout</i></figcaption>
+        </figure>
+    </div>
+  </div>
+</section>
+
+</div>
+<section class="section" id="viewAll" style="padding-top:10px;" hidden>
+  <div class="wrap">
+    <div class="filter-row" id="designFilters"><button type="button" class="filter-chip active" data-filter="all">All</button><button type="button" class="filter-chip" data-filter="Photo manipulation">Photo manipulation</button><button type="button" class="filter-chip" data-filter="Advertising">Advertising</button><button type="button" class="filter-chip" data-filter="Layout">Layout</button><button type="button" class="filter-chip" data-filter="Web design">Web design</button><button type="button" class="filter-chip" data-filter="App design">App design</button></div>
+
     <div class="design-wall large" id="designWall" data-mosaic>
-      <figure class="design-item" data-cat="Advertising">
-        <button type="button" class="design-btn" data-lightbox="images/dreamscape.jpg" data-caption="Dreamscape of Fashion" aria-label="Open design: Dreamscape of Fashion">
-          <img src="images/dreamscape-thumb.jpg" width="1024" height="768" loading="lazy" alt="Handbags and heels standing on reflective water under a blue sky">
-          <span class="design-cap"><b>Dreamscape of Fashion</b><i>Advertising</i></span>
-        </button>
-      </figure>
-      <figure class="design-item" data-cat="Advertising">
-        <button type="button" class="design-btn" data-lightbox="images/sweet-juicy.jpg" data-caption="Sweet, Juicy, Unstoppable" aria-label="Open design: Sweet, Juicy, Unstoppable">
-          <img src="images/sweet-juicy-thumb.jpg" width="800" height="800" loading="lazy" alt="Watermelon slices and a lollipop in a splash of juice">
-          <span class="design-cap"><b>Sweet, Juicy, Unstoppable</b><i>Advertising</i></span>
+      <figure class="design-item" data-cat="Web design">
+        <button type="button" class="design-btn" data-lightbox="images/home-mobile.jpg" data-caption="Home Page: Mobile Layout" aria-label="Open design: Home Page: Mobile Layout">
+          <img src="images/home-mobile-thumb.jpg" width="1080" height="2940" loading="lazy" alt="Mobile home page design with profile, skill cards and project cards">
+          <span class="design-cap"><b>Home Page: Mobile Layout</b><i>Web design</i></span>
         </button>
       </figure>
       <figure class="design-item" data-cat="Web design">
@@ -45,15 +153,15 @@
         </button>
       </figure>
       <figure class="design-item" data-cat="Web design">
-        <button type="button" class="design-btn" data-lightbox="images/home-mobile.jpg" data-caption="Home Page: Mobile Layout" aria-label="Open design: Home Page: Mobile Layout">
-          <img src="images/home-mobile-thumb.jpg" width="1080" height="2940" loading="lazy" alt="Mobile home page design with profile, skill cards and project cards">
-          <span class="design-cap"><b>Home Page: Mobile Layout</b><i>Web design</i></span>
+        <button type="button" class="design-btn" data-lightbox="images/gallery-mobile.jpg" data-caption="Gallery Page: Mobile Layout" aria-label="Open design: Gallery Page: Mobile Layout">
+          <img src="images/gallery-mobile-thumb.jpg" width="1080" height="2940" loading="lazy" alt="Mobile gallery page design with filter chips and a photo grid">
+          <span class="design-cap"><b>Gallery Page: Mobile Layout</b><i>Web design</i></span>
         </button>
       </figure>
-      <figure class="design-item" data-cat="Layout">
-        <button type="button" class="design-btn" data-lightbox="images/portfolio-poster.jpg" data-caption="Portfolio" aria-label="Open design: Portfolio">
-          <img src="images/portfolio-poster-thumb.jpg" width="1012" height="1600" loading="lazy" alt="Portfolio layout with a film strip of travel photos and a performance photo">
-          <span class="design-cap"><b>Portfolio</b><i>Layout</i></span>
+      <figure class="design-item" data-cat="App design">
+        <button type="button" class="design-btn" data-lightbox="images/trailnest-main.jpg" data-caption="TrailNest: Main Screen" aria-label="Open design: TrailNest: Main Screen">
+          <img src="images/trailnest-main-thumb.jpg" width="404" height="878" loading="lazy" alt="TrailNest main screen with search, weather, a bento grid of walk tiles, a guided walk and a featured trail">
+          <span class="design-cap"><b>TrailNest: Main Screen</b><i>App design</i></span>
         </button>
       </figure>
       <figure class="design-item" data-cat="Web design">
@@ -62,22 +170,28 @@
           <span class="design-cap"><b>Studio Art</b><i>Web design</i></span>
         </button>
       </figure>
-      <figure class="design-item" data-cat="Photo manipulation">
-        <button type="button" class="design-btn" data-lightbox="images/fire-ice.jpg" data-caption="Fire and Ice" aria-label="Open design: Fire and Ice">
-          <img src="images/fire-ice-thumb.jpg" width="800" height="800" loading="lazy" alt="A fire lion facing an ice dragon on a dark splattered background">
-          <span class="design-cap"><b>Fire and Ice</b><i>Photo manipulation</i></span>
+      <figure class="design-item" data-cat="Layout">
+        <button type="button" class="design-btn" data-lightbox="images/portfolio-poster.jpg" data-caption="Portfolio" aria-label="Open design: Portfolio">
+          <img src="images/portfolio-poster-thumb.jpg" width="1012" height="1600" loading="lazy" alt="Portfolio layout with a film strip of travel photos and a performance photo">
+          <span class="design-cap"><b>Portfolio</b><i>Layout</i></span>
         </button>
       </figure>
-      <figure class="design-item" data-cat="Layout">
-        <button type="button" class="design-btn" data-lightbox="images/filmstrip-banner.jpg" data-caption="Filmstrip Banner" aria-label="Open design: Filmstrip Banner">
-          <img src="images/filmstrip-banner-thumb.jpg" width="1357" height="1005" loading="lazy" alt="Curved film strip with five photos of children skating and a family picnic">
-          <span class="design-cap"><b>Filmstrip Banner</b><i>Layout</i></span>
+      <figure class="design-item" data-cat="App design">
+        <button type="button" class="design-btn" data-lightbox="images/trailnest-login.jpg" data-caption="TrailNest: Login Screen" aria-label="Open design: TrailNest: Login Screen">
+          <img src="images/trailnest-login-thumb.jpg" width="404" height="878" loading="lazy" alt="TrailNest login screen with a welcome message, email and password fields and Google and Apple sign-in">
+          <span class="design-cap"><b>TrailNest: Login Screen</b><i>App design</i></span>
+        </button>
+      </figure>
+      <figure class="design-item" data-cat="App design">
+        <button type="button" class="design-btn" data-lightbox="images/trailnest-icon.jpg" data-caption="TrailNest: App Icon" aria-label="Open design: TrailNest: App Icon">
+          <img src="images/trailnest-icon-thumb.jpg" width="640" height="644" loading="lazy" alt="TrailNest app icon, a pocket compass with a leaf needle over a map of Singapore and an orchid pin">
+          <span class="design-cap"><b>TrailNest: App Icon</b><i>App design</i></span>
         </button>
       </figure>
       <figure class="design-item" data-cat="Advertising">
-        <button type="button" class="design-btn" data-lightbox="images/travel-the-world.jpg" data-caption="Travel the World" aria-label="Open design: Travel the World">
-          <img src="images/travel-the-world-thumb.jpg" width="1690" height="770" loading="lazy" alt="Orange banner with a framed collage of world landmarks and the line Travel the World">
-          <span class="design-cap"><b>Travel the World</b><i>Advertising</i></span>
+        <button type="button" class="design-btn" data-lightbox="images/colours-so-real.jpg" data-caption="Colours So Real" aria-label="Open design: Colours So Real">
+          <img src="images/colours-so-real-thumb.jpg" width="1366" height="768" loading="lazy" alt="Butterflies, a rabbit in a top hat and a phone against a night city skyline">
+          <span class="design-cap"><b>Colours So Real</b><i>Advertising</i></span>
         </button>
       </figure>
       <figure class="design-item" data-cat="Photo manipulation">
@@ -86,16 +200,34 @@
           <span class="design-cap"><b>Wonders of the World</b><i>Photo manipulation</i></span>
         </button>
       </figure>
+      <figure class="design-item" data-cat="Advertising">
+        <button type="button" class="design-btn" data-lightbox="images/dreamscape.jpg" data-caption="Dreamscape of Fashion" aria-label="Open design: Dreamscape of Fashion">
+          <img src="images/dreamscape-thumb.jpg" width="1024" height="768" loading="lazy" alt="Handbags and heels standing on reflective water under a blue sky">
+          <span class="design-cap"><b>Dreamscape of Fashion</b><i>Advertising</i></span>
+        </button>
+      </figure>
+      <figure class="design-item" data-cat="Layout">
+        <button type="button" class="design-btn" data-lightbox="images/filmstrip-banner.jpg" data-caption="Filmstrip Banner" aria-label="Open design: Filmstrip Banner">
+          <img src="images/filmstrip-banner-thumb.jpg" width="1357" height="1005" loading="lazy" alt="Curved film strip with five photos of children skating and a family picnic">
+          <span class="design-cap"><b>Filmstrip Banner</b><i>Layout</i></span>
+        </button>
+      </figure>
+      <figure class="design-item" data-cat="App design">
+        <button type="button" class="design-btn" data-lightbox="images/trailnest-splash.jpg" data-caption="TrailNest: Splash Screen" aria-label="Open design: TrailNest: Splash Screen">
+          <img src="images/trailnest-splash-thumb.jpg" width="404" height="876" loading="lazy" alt="TrailNest splash screen with the compass logo, the name and tagline on a dark green trail map">
+          <span class="design-cap"><b>TrailNest: Splash Screen</b><i>App design</i></span>
+        </button>
+      </figure>
       <figure class="design-item" data-cat="Photo manipulation">
         <button type="button" class="design-btn" data-lightbox="images/celebration-poster.jpg" data-caption="Celebration Poster: National Day" aria-label="Open design: Celebration Poster: National Day">
           <img src="images/celebration-poster-thumb.jpg" width="1366" height="1900" loading="lazy" alt="Singapore National Day poster with a child looking up, a flag, helicopters, fireworks and a film strip of photos">
           <span class="design-cap"><b>Celebration Poster: National Day</b><i>Photo manipulation</i></span>
         </button>
       </figure>
-      <figure class="design-item" data-cat="Photo manipulation">
-        <button type="button" class="design-btn" data-lightbox="images/transformation.jpg" data-caption="Transformation Begins Within" aria-label="Open design: Transformation Begins Within">
-          <img src="images/transformation-thumb.jpg" width="1080" height="1920" loading="lazy" alt="Poster of colourful butterflies rising from an open book in a forest">
-          <span class="design-cap"><b>Transformation Begins Within</b><i>Photo manipulation</i></span>
+      <figure class="design-item" data-cat="Advertising">
+        <button type="button" class="design-btn" data-lightbox="images/sweet-juicy.jpg" data-caption="Sweet, Juicy, Unstoppable" aria-label="Open design: Sweet, Juicy, Unstoppable">
+          <img src="images/sweet-juicy-thumb.jpg" width="800" height="800" loading="lazy" alt="Watermelon slices and a lollipop in a splash of juice">
+          <span class="design-cap"><b>Sweet, Juicy, Unstoppable</b><i>Advertising</i></span>
         </button>
       </figure>
       <figure class="design-item" data-cat="Web design">
@@ -104,16 +236,22 @@
           <span class="design-cap"><b>Gallery Page: Web Layout</b><i>Web design</i></span>
         </button>
       </figure>
-      <figure class="design-item" data-cat="Web design">
-        <button type="button" class="design-btn" data-lightbox="images/gallery-mobile.jpg" data-caption="Gallery Page: Mobile Layout" aria-label="Open design: Gallery Page: Mobile Layout">
-          <img src="images/gallery-mobile-thumb.jpg" width="1080" height="2940" loading="lazy" alt="Mobile gallery page design with filter chips and a photo grid">
-          <span class="design-cap"><b>Gallery Page: Mobile Layout</b><i>Web design</i></span>
+      <figure class="design-item" data-cat="Photo manipulation">
+        <button type="button" class="design-btn" data-lightbox="images/fire-ice.jpg" data-caption="Fire and Ice" aria-label="Open design: Fire and Ice">
+          <img src="images/fire-ice-thumb.jpg" width="800" height="800" loading="lazy" alt="A fire lion facing an ice dragon on a dark splattered background">
+          <span class="design-cap"><b>Fire and Ice</b><i>Photo manipulation</i></span>
+        </button>
+      </figure>
+      <figure class="design-item" data-cat="Photo manipulation">
+        <button type="button" class="design-btn" data-lightbox="images/transformation.jpg" data-caption="Transformation Begins Within" aria-label="Open design: Transformation Begins Within">
+          <img src="images/transformation-thumb.jpg" width="1080" height="1920" loading="lazy" alt="Poster of colourful butterflies rising from an open book in a forest">
+          <span class="design-cap"><b>Transformation Begins Within</b><i>Photo manipulation</i></span>
         </button>
       </figure>
       <figure class="design-item" data-cat="Advertising">
-        <button type="button" class="design-btn" data-lightbox="images/colours-so-real.jpg" data-caption="Colours So Real" aria-label="Open design: Colours So Real">
-          <img src="images/colours-so-real-thumb.jpg" width="1366" height="768" loading="lazy" alt="Butterflies, a rabbit in a top hat and a phone against a night city skyline">
-          <span class="design-cap"><b>Colours So Real</b><i>Advertising</i></span>
+        <button type="button" class="design-btn" data-lightbox="images/travel-the-world.jpg" data-caption="Travel the World" aria-label="Open design: Travel the World">
+          <img src="images/travel-the-world-thumb.jpg" width="1690" height="770" loading="lazy" alt="Orange banner with a framed collage of world landmarks and the line Travel the World">
+          <span class="design-cap"><b>Travel the World</b><i>Advertising</i></span>
         </button>
       </figure>
     </div>
@@ -138,10 +276,9 @@
       <div class="footer-col">
         <h4>Quick Links</h4>
         <a href="index.html">Home</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="about.html">Music</a>
         <a href="work.html">Projects</a>
-        <a href="contact.html">Contact</a>
+        <a href="designs.html">Designs</a>
+        <a href="index.html#contact">Contact</a>
       </div>
       <div class="footer-col">
         <h4>Connect With Me</h4>
