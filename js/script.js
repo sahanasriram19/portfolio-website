@@ -193,42 +193,50 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  /* ---------- Designs on a laptop ---------- */
-  const lap = document.getElementById('laptop');
-  if (lap) {
-    const D = [
-      ['colours-so-real','Colours So Real','Advertising','Butterflies, a rabbit in a top hat and a phone against a night city skyline'],
-      ['travel-the-world','Travel the World','Advertising','Orange banner with a framed collage of world landmarks'],
-      ['transformation','Transformation Begins Within','Photo manipulation','Colourful butterflies rising from an open book in a forest'],
-      ['portfolio-web','Portfolio Website','Web design','Dark website design with a profile photo, info cards and featured projects'],
-      ['celebration-poster','Celebration Poster: National Day','Photo manipulation','Singapore National Day poster with a child looking up, a flag and a film strip of photos'],
-      ['sweet-juicy','Sweet, Juicy, Unstoppable','Advertising','Watermelon slices and a lollipop in a splash of juice'],
-      ['gallery-web','Gallery Page: Web Layout','Web design','Gallery page design with filter chips and a grid of photos'],
-      ['wonders','Wonders of the World','Photo manipulation','Framed collage of world landmarks across a field of orange flowers'],
-      ['fire-ice','Fire and Ice','Photo manipulation','A fire lion facing an ice dragon on a dark background'],
-      ['portfolio-poster','Portfolio','Layout','Portfolio layout with a film strip of travel photos and a performance photo'],
-      ['dreamscape','Dreamscape of Fashion','Advertising','Handbags and heels standing on reflective water'],
-      ['home-mobile','Home Page: Mobile Layout','Web design','Mobile home page design with profile, skill cards and project cards'],
-      ['studio-art','Studio Art','Web design','Soft green web layout for an art studio with a framed portrait'],
-      ['gallery-mobile','Gallery Page: Mobile Layout','Web design','Mobile gallery page design with a photo grid'],
-      ['filmstrip-banner','Filmstrip Banner','Layout','Curved film strip with five photos'],
-      ['trailnest-icon','TrailNest: App Icon','App design','TrailNest app icon, a pocket compass with a leaf needle over a map of Singapore'],
-      ['trailnest-splash','TrailNest: Splash Screen','App design','TrailNest splash screen with the compass logo on a dark green trail map'],
-      ['trailnest-login','TrailNest: Login Screen','App design','TrailNest login screen with email and password fields'],
-      ['trailnest-main','TrailNest: Main Screen','App design','TrailNest main screen with search, weather and trail tiles']
-    ];
-    const screen = document.getElementById('lapScreen');
+  /* ---------- Designs: a laptop for wide work, a phone for tall work ---------- */
+  const LAPTOP_DESIGNS = [
+    ['colours-so-real','Colours So Real','Advertising','Butterflies, a rabbit in a top hat and a phone against a night city skyline'],
+    ['travel-the-world','Travel the World','Advertising','Orange banner with a framed collage of world landmarks'],
+    ['portfolio-web','Portfolio Website','Web design','Dark website design with a profile photo, info cards and featured projects'],
+    ['sweet-juicy','Sweet, Juicy, Unstoppable','Advertising','Watermelon slices and a lollipop in a splash of juice'],
+    ['gallery-web','Gallery Page: Web Layout','Web design','Gallery page design with filter chips and a grid of photos'],
+    ['wonders','Wonders of the World','Photo manipulation','Framed collage of world landmarks across a field of orange flowers'],
+    ['fire-ice','Fire and Ice','Photo manipulation','A fire lion facing an ice dragon on a dark background'],
+    ['dreamscape','Dreamscape of Fashion','Advertising','Handbags and heels standing on reflective water'],
+    ['studio-art','Studio Art','Web design','Soft green web layout for an art studio with a framed portrait'],
+    ['filmstrip-banner','Filmstrip Banner','Layout','Curved film strip with five photos'],
+    ['trailnest-icon','TrailNest: App Icon','App design','TrailNest app icon, a pocket compass with a leaf needle over a map of Singapore']
+  ];
+  const PHONE_DESIGNS = [
+    ['home-mobile','Home Page: Mobile Layout','Web design','Mobile home page design with profile, skill cards and project cards'],
+    ['gallery-mobile','Gallery Page: Mobile Layout','Web design','Mobile gallery page design with a photo grid'],
+    ['trailnest-splash','TrailNest: Splash Screen','App design','TrailNest splash screen with the compass logo on a dark green trail map'],
+    ['trailnest-login','TrailNest: Login Screen','App design','TrailNest login screen with email and password fields'],
+    ['trailnest-main','TrailNest: Main Screen','App design','TrailNest main screen with search, weather and trail tiles'],
+    ['transformation','Transformation Begins Within','Photo manipulation','Colourful butterflies rising from an open book in a forest'],
+    ['celebration-poster','Celebration Poster: National Day','Photo manipulation','Singapore National Day poster with a child looking up, a flag and a film strip of photos'],
+    ['portfolio-poster','Portfolio','Layout','Portfolio layout with a film strip of travel photos and a performance photo']
+  ];
+
+  // one slideshow viewer, used for both devices
+  const makeViewer = (o) => {
+    const root = document.getElementById(o.root);
+    if (!root) return;
+    const D = o.list;
+    const screen = document.getElementById(o.screen);
     const slides = Array.from(screen.querySelectorAll('.slide'));
-    const titleEl = document.getElementById('lapTitle');
-    const catEl = document.getElementById('lapCat');
-    const countEl = document.getElementById('lapCount');
-    const dotsEl = document.getElementById('lapDots');
-    const proxies = document.getElementById('lapProxies');
-    const playBtn = document.getElementById('lapPlay');
+    const titleEl = document.getElementById(o.title);
+    const catEl = document.getElementById(o.cat);
+    const countEl = document.getElementById(o.count);
+    const dotsEl = document.getElementById(o.dots);
+    const proxies = document.getElementById(o.proxies);
+    const playBtn = document.getElementById(o.play);
+    const prevBtn = document.getElementById(o.prev);
+    const nextBtn = document.getElementById(o.next);
     let idx = 0, front = 0, timer = null, playing = !prefersReducedMotion, hovering = false;
 
     // hidden buttons so the full-size viewer can step through every design
-    const proxyBtns = D.map(([slug, title, , alt], i) => {
+    const proxyBtns = D.map(([slug, title, , alt]) => {
       const b = document.createElement('button');
       b.type = 'button'; b.tabIndex = -1;
       b.dataset.lightbox = 'images/' + slug + '.jpg';
@@ -263,12 +271,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       dots.forEach((d, k) => d.classList.toggle('on', k === idx));
       new Image().src = src((idx + 1) % D.length); // warm up the next one
     };
-    const restart = () => {
+    const restart = (wait) => {
       clearTimeout(timer);
-      if (playing && !hovering) timer = setTimeout(() => { go(idx + 1); restart(); }, 5000);
+      if (playing && !hovering) timer = setTimeout(() => { go(idx + 1); restart(); }, wait || 5000);
     };
-    document.getElementById('lapPrev').addEventListener('click', () => { go(idx - 1); restart(); });
-    document.getElementById('lapNext').addEventListener('click', () => { go(idx + 1); restart(); });
+    prevBtn.addEventListener('click', () => { go(idx - 1); restart(); });
+    nextBtn.addEventListener('click', () => { go(idx + 1); restart(); });
     playBtn.addEventListener('click', () => {
       playing = !playing;
       playBtn.textContent = playing ? 'pause' : 'play';
@@ -276,18 +284,18 @@ document.addEventListener('DOMContentLoaded', async () => {
       restart();
     });
     if (prefersReducedMotion) { playBtn.textContent = 'play'; playBtn.setAttribute('aria-pressed', 'false'); }
-    lap.addEventListener('mouseenter', () => { hovering = true; restart(); });
-    lap.addEventListener('mouseleave', () => { hovering = false; restart(); });
-    // physical arrow keys work while the pointer is over the laptop or it has focus
+    root.addEventListener('mouseenter', () => { hovering = true; restart(); });
+    root.addEventListener('mouseleave', () => { hovering = false; restart(); });
+    // physical arrow keys work while the pointer is over this device or it has focus
     const flash = (el) => { el.classList.add('pressed'); setTimeout(() => el.classList.remove('pressed'), 140); };
     const lb = document.getElementById('lightbox');
     document.addEventListener('keydown', (e) => {
       if (lb && !lb.hidden) return;
-      if (!hovering && !lap.contains(document.activeElement)) return;
+      if (!hovering && !root.contains(document.activeElement)) return;
       if (e.target.closest && e.target.closest('input, textarea')) return;
-      if (e.key === 'ArrowLeft') { go(idx - 1); restart(); flash(document.getElementById('lapPrev')); e.preventDefault(); }
-      else if (e.key === 'ArrowRight') { go(idx + 1); restart(); flash(document.getElementById('lapNext')); e.preventDefault(); }
-      else if (e.key === ' ' && e.target === lap) { playBtn.click(); flash(playBtn); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { go(idx - 1); restart(); flash(prevBtn); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { go(idx + 1); restart(); flash(nextBtn); e.preventDefault(); }
+      else if (e.key === ' ' && e.target === root) { playBtn.click(); flash(playBtn); e.preventDefault(); }
     });
     // swipe on touch screens
     let sx = null;
@@ -301,8 +309,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (screen.dataset.swiped) { delete screen.dataset.swiped; return; }
       proxyBtns[idx].click();
     });
-    go(0); restart();
-  }
+    go(0); restart(o.firstWait);
+  };
+  makeViewer({ root: 'laptop', list: LAPTOP_DESIGNS, screen: 'lapScreen', title: 'lapTitle', cat: 'lapCat', count: 'lapCount',
+    dots: 'lapDots', proxies: 'lapProxies', play: 'lapPlay', prev: 'lapPrev', next: 'lapNext' });
+  makeViewer({ root: 'phone', list: PHONE_DESIGNS, screen: 'phScreen', title: 'phTitle', cat: 'phCat', count: 'phCount',
+    dots: 'phDots', proxies: 'phProxies', play: 'phPlay', prev: 'phPrev', next: 'phNext', firstWait: 2800 });
 
   /* ---------- Image lightbox (case studies and design gallery) ---------- */
   const lightbox = document.getElementById('lightbox');

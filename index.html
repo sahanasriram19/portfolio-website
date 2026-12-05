@@ -381,6 +381,7 @@
       <a href="designs.html" class="view-all">View all designs &rarr;</a>
     </div>
 
+    <div class="viewers">
     <div class="laptop-wrap" id="laptop" tabindex="0" aria-label="Designs shown on a laptop. Use the arrow buttons or arrow keys to change design.">
       <div class="laptop">
         <div class="laptop-lid">
@@ -422,8 +423,32 @@
       <p class="lap-hint mono">tap the &#9664; &#9654; arrow keys on the keyboard to change design</p>
       <div class="lap-dots" id="lapDots" role="tablist" aria-label="Choose a design"></div>
     </div>
+
+      <div class="phone-wrap" id="phone" tabindex="0" aria-label="Phone designs shown on a phone. Use the buttons or the arrow keys to change design.">
+        <div class="phone-dev">
+          <span class="phone-island" aria-hidden="true"></span>
+          <button type="button" class="phone-screen" id="phScreen" aria-label="Enlarge this design">
+            <span class="slide on"><img class="bg" alt="" aria-hidden="true"><img class="fg" alt=""></span>
+            <span class="slide"><img class="bg" alt="" aria-hidden="true"><img class="fg" alt=""></span>
+            <span class="zoom-hint mono">click to enlarge</span>
+          </button>
+          <span class="phone-bar" aria-hidden="true"></span>
+        </div>
+        <div class="ph-keys" role="group" aria-label="Phone controls">
+          <button type="button" class="k k-fn" id="phPrev" aria-label="Previous design">&#9664;</button>
+          <button type="button" class="k k-fn ph-play" id="phPlay" aria-pressed="true" aria-label="Play or pause the slideshow">pause</button>
+          <button type="button" class="k k-fn" id="phNext" aria-label="Next design">&#9654;</button>
+        </div>
+        <div class="lap-meta ph-meta">
+          <div class="lap-title" id="phTitle" aria-live="polite">&nbsp;</div>
+          <div class="lap-sub mono"><span id="phCat"></span> &middot; <span id="phCount"></span></div>
+        </div>
+        <div class="lap-dots" id="phDots" role="tablist" aria-label="Choose a phone design"></div>
+      </div>
+    </div>
     <noscript><p class="section-sub">Turn on JavaScript to flip through the designs here, or <a href="designs.html" style="color:var(--purple-soft)">open the full gallery</a>.</p></noscript>
     <div id="lapProxies" class="vh" aria-hidden="true"></div>
+    <div id="phProxies" class="vh" aria-hidden="true"></div>
   </div>
 </section>
 
