@@ -878,7 +878,7 @@ button.k{cursor:pointer;transition:transform .08s,box-shadow .08s,background .2s
 
 /* ===== Designs page: showcase view ===== */
 [hidden]{display:none!important;}
-.dz-switch-row{margin-top:-6px;margin-bottom:6px;}
+.dz-switch-row{margin-top:23px;margin-bottom:-23px;}
 .dz-switch{display:inline-flex;border:1px solid var(--border-strong);border-radius:999px;padding:4px;background:var(--surface);}
 .dz-switch button{border:0;background:transparent;color:var(--text-soft);font:inherit;font-size:0.9rem;padding:8px 20px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s;}
 .dz-switch button.active{background:var(--grad);color:#fff;}
